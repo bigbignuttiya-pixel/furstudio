@@ -99,13 +99,6 @@ insert into public.furniture_admins (user_id) select id from auth.users where em
 - สลิปเก็บแบบส่วนตัว เฉพาะแอดมินเปิดดูได้ · `anon key` ในโค้ดเปิดเผยได้ — **ห้าม** ใส่ `service_role key` ในหน้าเว็บ
 
 ## ขึ้นเว็บ (Vercel)
-New Project → เลือก repo นี้ → ถ้าโค้ดอยู่ในโฟลเดอร์ `furniture/` ให้ตั้ง **Root Directory = `furniture`**
-→ Framework: Vite (Build `npm run build`, Output `dist`) → Deploy ไม่ต้องตั้ง Environment Variables
-
-## ภาพโชว์หน้าแรก (`public/showcase/`)
-ทุกภาพเรนเดอร์จากแบบใน `src/customer/showcase.js` ด้วยเครื่อง 3D ของเว็บเอง — แก้แบบ/เพิ่มภาพแล้วสร้างใหม่ได้:
-```bash
-npm run dev                          # http://localhost:5173
-node scripts/render-showcase.cjs     # ต้องมี Playwright (Chromium) — สร้างทุกภาพ
-node scripts/render-showcase.cjs pf-kitchen   # เฉพาะภาพที่ชื่อมีคำนี้
-```
+repo นี้คือเว็บเฟอร์นิเจอร์อย่างเดียว (แยกออกมาจาก B2carrent พร้อมประวัติการแก้ไข)
+Vercel → Add New → Project → Import repo นี้ → Framework: Vite (Build `npm run build`, Output `dist`) → Deploy
+ไม่ต้องตั้ง Root Directory และไม่ต้องตั้ง Environment Variables (ใช้ Supabase โปรเจกต์เดิม ข้อมูลลูกค้า/การชำระเงิน/สลิปอยู่ครบ)
