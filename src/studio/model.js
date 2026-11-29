@@ -191,6 +191,9 @@ export const TEMPLATES = [
   },
   { id: 'desk', group: 'โต๊ะ', name: 'โต๊ะทำงาน', make: () => ({ kind: 'table', W: 120, H: 75, D: 60, legs: 'panel', apron: 30 }) },
   { id: 'dining', group: 'โต๊ะ', name: 'โต๊ะอาหาร ขาเหล็ก', make: () => ({ kind: 'table', W: 150, H: 75, D: 80, legs: 'metal', apron: 0 }) },
+  { id: 'chair', group: 'เก้าอี้', name: 'เก้าอี้ไม้มีพนักพิง', make: () => ({ kind: 'chair', W: 45, H: 45, D: 45, backH: 40 }) },
+  { id: 'stool', group: 'เก้าอี้', name: 'สตูล / เก้าอี้ไม่มีพนัก', make: () => ({ kind: 'chair', W: 38, H: 45, D: 35, backH: 0 }) },
+  { id: 'bench', group: 'เก้าอี้', name: 'ม้านั่งยาว', make: () => ({ kind: 'chair', W: 120, H: 45, D: 38, backH: 0 }) },
   { id: 'bed5', group: 'เตียง', name: 'เตียง 5 ฟุต', make: () => ({ kind: 'bed', W: 150, H: 30, D: 200, headH: 100 }) },
   { id: 'bed6', group: 'เตียง', name: 'เตียง 6 ฟุต', make: () => ({ kind: 'bed', W: 180, H: 30, D: 200, headH: 110 }) },
   { id: 'box', group: 'ตู้', name: 'ตู้เปล่า (กำหนดเอง)', make: () => ({ kind: 'box', W: 60, H: 80, D: 40, plinth: 0, columns: [col(56.4, 'none', [])] }) },
@@ -278,6 +281,7 @@ export function buildPiece(p, materials) {
   const add = (part) => parts.push(part);
 
   if (p.kind === 'table') return buildTable(p, materials, parts, hw, extras);
+  if (p.kind === 'chair') return buildChair(p, materials, parts, hw, extras);
   if (p.kind === 'bed') return buildBed(p, materials, parts, hw, extras);
 
   const cm = matById(materials, p.carcass);
@@ -422,6 +426,25 @@ export function buildPiece(p, materials) {
   }
 
   return finish(p, parts, hw, extras);
+}
+
+// Board chair / stool / bench: two side panels, seat, front rail, optional backrest
+function buildChair(p, materials, parts, hw, extras) {
+  const t = matById(materials, p.carcass).t;
+  const { W, H, D } = p;
+  const back = Math.max(0, p.backH || 0);
+  const color = p.color;
+  const sideH = H - t;
+  parts.push({ name: 'แผ่นข้าง (ขา)', mat: p.carcass, a: sideH + (back ? back : 0), b: D, bandA: 2, bandB: 1, box: { x: 0, y: 0, z: 0, sx: t, sy: sideH + back, sz: D }, color });
+  parts.push({ name: 'แผ่นข้าง (ขา)', mat: p.carcass, a: sideH + (back ? back : 0), b: D, bandA: 2, bandB: 1, box: { x: W - t, y: 0, z: 0, sx: t, sy: sideH + back, sz: D }, color });
+  parts.push({ name: 'ที่นั่ง', mat: p.front || p.carcass, a: W - 2 * t, b: D - 1, bandA: 2, bandB: 0, box: { x: t, y: H - t, z: 1, sx: W - 2 * t, sy: t, sz: D - 1 }, color: p.frontColor, role: 'seat' });
+  const rail = Math.min(10, sideH * 0.25);
+  parts.push({ name: 'คานหน้า', mat: p.carcass, a: W - 2 * t, b: rail, bandA: 1, bandB: 0, box: { x: t, y: H - t - rail, z: D - t - 2, sx: W - 2 * t, sy: rail, sz: t }, color });
+  parts.push({ name: 'คานล่าง', mat: p.carcass, a: W - 2 * t, b: 6, bandA: 0, bandB: 0, box: { x: t, y: 8, z: D / 2 - t / 2, sx: W - 2 * t, sy: 6, sz: t }, color });
+  if (back) {
+    parts.push({ name: 'พนักพิง', mat: p.front || p.carcass, a: W - 2 * t, b: back * 0.6, bandA: 2, bandB: 2, box: { x: t, y: H + back * 0.35, z: 1, sx: W - 2 * t, sy: back * 0.6, sz: t }, color: p.frontColor });
+  }
+  return finish(p, parts, hw, extras, { outerW: W, outerD: D, outerH: H + back, minX: 0 });
 }
 
 function buildTable(p, materials, parts, hw, extras) {

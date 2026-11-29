@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Phone, MessageCircle, ChevronLeft, ChevronRight, X, PencilRuler, Ruler, Maximize2, Box, Scissors, Calculator, Camera, LayoutGrid, Check, Layers } from 'lucide-react';
 import SheetLayout from '../studio/SheetLayout';
+import INSPIRATION from './inspiration.json';
+
 import { PlanContent } from '../designer/shapes';
 import { baht } from '../data';
 import { HERO_SHOTS, PRODUCTS, PORTFOLIO, PORTFOLIO_CATS } from './showcase';
@@ -351,6 +353,70 @@ export function Portfolio() {
           <a href={designLink(cur.id)} onClick={() => setOpen(null)} className="sm:hidden mx-4 mb-4 text-center rounded-xl px-4 py-3 text-sm font-semibold text-stone-950 bg-gradient-to-r from-amber-300 to-orange-400">
             เปิดแบบนี้ในห้องออกแบบ
           </a>
+        </div>
+      )}
+    </section>
+  );
+}
+
+// ---------- Inspiration gallery (photos from Pixabay, credited) ----------
+// Filled by scripts/fetch-inspiration.cjs; hidden while there are no photos.
+
+export function Inspiration() {
+  const cats = INSPIRATION.categories || [];
+  const [cat, setCat] = useState('all');
+  const [open, setOpen] = useState(null);
+  if (!INSPIRATION.items?.length) return null;
+  const list = INSPIRATION.items.filter((x) => cat === 'all' || x.cat === cat);
+  const catName = (id) => cats.find((c) => c.id === id)?.name || id;
+  const cur = open != null ? list[open] : null;
+  return (
+    <section id="inspiration" className="relative py-24 scroll-mt-16">
+      <div className="relative mx-auto max-w-6xl px-4">
+        <div className="reveal text-center">
+          <p className="text-xs tracking-[0.3em] text-orange-300">INSPIRATION</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-white">แบบตัวอย่างเฟอร์นิเจอร์</h2>
+          <p className="mt-2 text-stone-400">เลือกแบบที่ชอบ แล้วกด "ออกแบบตามแบบนี้" — ปรับขนาด สี วัสดุให้เหมือนรูป และคำนวณแผ่นไม้ ต้นทุนได้ทันที</p>
+        </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          {[{ id: 'all', name: 'ทั้งหมด' }, ...cats].map((c) => {
+            const count = c.id === 'all' ? INSPIRATION.items.length : INSPIRATION.items.filter((x) => x.cat === c.id).length;
+            if (!count) return null;
+            return (
+              <button key={c.id} onClick={() => setCat(c.id)} className={`px-4 py-2 rounded-full text-sm border transition ${cat === c.id ? 'bg-gradient-to-r from-amber-300 to-orange-400 text-stone-950 border-transparent font-medium' : 'border-white/15 text-stone-300 hover:bg-white/5'}`}>
+                {c.name} <span className="opacity-60 text-xs">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-10 columns-1 sm:columns-2 lg:columns-3 gap-4 [&>*]:mb-4">
+          {list.map((x, k) => (
+            <figure key={x.id} className="group relative break-inside-avoid overflow-hidden rounded-3xl bg-stone-800 animate-fade-in">
+              <button onClick={() => setOpen(k)} className="block w-full">
+                <img src={x.img} alt={x.tags} loading="lazy" className="w-full h-auto group-hover:scale-105 transition duration-700" style={{ aspectRatio: `${x.w} / ${x.h}` }} />
+              </button>
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-end justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="text-[11px] tracking-widest text-orange-300">{catName(x.cat)}</span>
+                  <a href={x.page} target="_blank" rel="noreferrer" className="block text-[11px] text-stone-300 hover:text-white truncate">ภาพโดย {x.user} · Pixabay</a>
+                </div>
+                <a href={`#studio?tpl=${x.tpl}`} className="shrink-0 rounded-xl px-3 py-1.5 text-xs font-semibold text-stone-950 bg-gradient-to-r from-amber-300 to-orange-400">ออกแบบตามแบบนี้</a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-4 text-center text-xs text-stone-500">ภาพจาก <a href="https://pixabay.com" target="_blank" rel="noreferrer" className="underline">Pixabay</a> ใช้เป็นแบบอ้างอิงเท่านั้น — ร้านไม่ได้จำหน่ายสินค้าในภาพ</p>
+      </div>
+      {cur && (
+        <div className="fixed inset-0 z-[60] bg-black/90 flex flex-col p-4 animate-fade-in" onClick={() => setOpen(null)}>
+          <div className="flex items-center justify-between text-white mb-3" onClick={(e) => e.stopPropagation()}>
+            <a href={cur.page} target="_blank" rel="noreferrer" className="text-sm text-stone-300">{catName(cur.cat)} · ภาพโดย {cur.user} · Pixabay</a>
+            <div className="flex gap-2">
+              <a href={`#studio?tpl=${cur.tpl}`} onClick={() => setOpen(null)} className="rounded-xl px-4 py-2 text-sm font-semibold text-stone-950 bg-gradient-to-r from-amber-300 to-orange-400">ออกแบบตามแบบนี้</a>
+              <button onClick={() => setOpen(null)} className="w-10 h-10 rounded-full bg-white/10 grid place-items-center" aria-label="ปิด"><X className="w-5 h-5" /></button>
+            </div>
+          </div>
+          <div className="flex-1 min-h-0 grid place-items-center"><img src={cur.img} alt={cur.tags} className="max-w-full max-h-full rounded-2xl" /></div>
         </div>
       )}
     </section>
