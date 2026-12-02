@@ -56,7 +56,7 @@ function Thumb({ piece, materials }) {
   );
 }
 
-export function PiecesPanel({ design, selectedId, onSelect, onAdd, onMove, onQuick }) {
+export function PiecesPanel({ design, selectedId, onSelect, onAdd, onMove, onQuick, onRemove }) {
   const materials = design.pricing.materials;
   const groups = [...new Set(TEMPLATES.map((t) => t.group))];
   return (
@@ -78,6 +78,9 @@ export function PiecesPanel({ design, selectedId, onSelect, onAdd, onMove, onQui
                   <span className="block text-sm font-medium truncate">{i + 1}. {p.name}</span>
                   <span className="block text-[11px] text-stone-500">{pieceSize(p)}</span>
                 </span>
+                <button onClick={(e) => (e.stopPropagation(), onRemove(p.id))} className="p-1.5 text-stone-300 hover:text-rose-600" aria-label={`ลบ ${p.name}`} title="ลบชิ้นนี้">
+                  <Trash2 className="w-4 h-4" />
+                </button>
                 <span className="flex flex-col">
                   <button onClick={(e) => (e.stopPropagation(), onMove(p.id, -1))} disabled={i === 0} className="p-0.5 text-stone-400 hover:text-stone-800 disabled:opacity-20" aria-label="เลื่อนขึ้น">
                     <ChevronUp className="w-4 h-4" />
