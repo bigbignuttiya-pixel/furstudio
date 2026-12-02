@@ -158,6 +158,17 @@ export const TEMPLATES = [
     }),
   },
   {
+    id: 'wardrobeSlope', group: 'ตู้', name: 'ตู้ใต้หลังคาเอียง 3 ช่อง', make: () => ({
+      kind: 'box', W: 140, H: 240, Hr: 190, D: 60, plinth: 8,
+      finish: 'oak', color: '#d4b48a', frontFinish: 'stone', frontColor: '#a9adb0', shelfFinish: 'oak',
+      columns: [
+        col(45, 'left', [dr(0, 22), sh(60), sh(100), rod(170)]),
+        col(45, 'right', [dr(0, 22), sh(60), sh(100), sh(140)]),
+        col(50, 'none', [dr(0, 30), dr(30.5, 30), sh(62), sh(95), sh(128)]),
+      ],
+    }),
+  },
+  {
     id: 'nightstand', group: 'ห้องนอน', name: 'ตู้ข้างเตียง 2 ลิ้นชัก', make: () => ({
       kind: 'box', W: 45, H: 50, D: 40, plinth: 5, columns: [col(41.4, 'none', [dr(0, 20.5), dr(21, 20.4)])],
     }),
@@ -242,11 +253,11 @@ export function normalizePiece(p, materials) {
   const cols = p.columns?.length ? p.columns : [col(10, 'none')];
   const inner = p.W - 2 * t - (cols.length - 1) * t;
   const sum = cols.reduce((s, c) => s + Math.max(1, c.w), 0);
-  const innerH = innerHeight(p, materials);
-  const columns = cols.map((c) => ({
+  const sized = cols.map((c) => ({ ...c, w: r1((Math.max(1, c.w) / sum) * inner) }));
+  const columns = sized.map((c, ci) => ({
     ...c,
-    w: r1((Math.max(1, c.w) / sum) * inner),
     items: c.items.map((it) => {
+      const innerH = innerHeight({ ...p, columns: sized }, materials, ci);
       const h = hasH(it.kind) ? Math.max(6, Math.min(it.h || ELEMENT_KINDS[it.kind].defaultH, innerH)) : 0;
       const top = it.kind === 'shelf' ? innerH - t : hasH(it.kind) ? innerH - h : innerH - 5;
       return { ...it, h, y: r1(Math.max(0, Math.min(it.y, top))) };
@@ -258,7 +269,17 @@ export function normalizePiece(p, materials) {
   return { ...p, columns };
 }
 
-export const innerHeight = (p, materials) => r1(p.H - (p.plinth || 0) - 2 * matById(materials, p.carcass).t);
+// Sloped top (cabinet under a roof / stairs): left side is H, right side is Hr
+export const isSloped = (p) => p.kind === 'box' && Number(p.Hr) > 0 && p.Hr < p.H - 0.5;
+export const heightAt = (p, x) => (isSloped(p) ? p.H - ((p.H - p.Hr) * Math.max(0, Math.min(p.W, x))) / p.W : p.H);
+const slopeT = (p, t) => (isSloped(p) ? (t * Math.hypot(p.W, p.H - p.Hr)) / p.W : t); // vertical thickness of the sloped top
+// Inner height of the cabinet, or of column i (under a sloped top: up to the column's lower corner)
+export function innerHeight(p, materials, i) {
+  const t = matById(materials, p.carcass).t;
+  if (i == null || !isSloped(p) || !p.columns?.[i]) return r1(p.H - (p.plinth || 0) - 2 * t);
+  const xr = columnX(p, materials, i) + p.columns[i].w;
+  return r1(heightAt(p, xr) - (p.plinth || 0) - t - slopeT(p, t) - 0.5);
+}
 
 // x position (inside the cabinet) where column i starts
 export function columnX(p, materials, i) {
@@ -295,10 +316,22 @@ export function buildPiece(p, materials) {
   const color = p.color, fcolor = p.frontColor;
 
   add({ name: 'แผ่นข้าง', mat: cm.id, a: H, b: D, bandA: 1, bandB: 0, box: { x: 0, y: 0, z: 0, sx: t, sy: H, sz: D }, color });
-  add({ name: 'แผ่นข้าง', mat: cm.id, a: H, b: D, bandA: 1, bandB: 0, box: { x: W - t, y: 0, z: 0, sx: t, sy: H, sz: D }, color });
+  const slope = isSloped(p);
+  const Hr = slope ? p.Hr : H;
+  const hAt = (x) => heightAt(p, x);
+  const st = slopeT(p, t);
+  add({ name: 'แผ่นข้าง', mat: cm.id, a: Hr, b: D, bandA: 1, bandB: 0, box: { x: W - t, y: 0, z: 0, sx: t, sy: Hr, sz: D }, color });
   add({ name: 'แผ่นพื้นตู้', mat: cm.id, a: W - 2 * t, b: D, bandA: 1, bandB: 0, box: { x: t, y: pl, z: 0, sx: W - 2 * t, sy: t, sz: D }, color });
-  add({ name: 'แผ่นหลังคาตู้', mat: cm.id, a: W - 2 * t, b: D, bandA: 1, bandB: 0, box: { x: t, y: H - t, z: 0, sx: W - 2 * t, sy: t, sz: D }, color });
-  add({ name: 'แผ่นหลัง', mat: bm.id, a: H - pl, b: W, bandA: 0, bandB: 0, box: { x: 0, y: pl, z: -bt, sx: W, sy: H - pl, sz: bt }, color: shadeHex(color, -0.08) });
+  if (slope) {
+    // top board along the slope, between the two sides
+    const L = Math.hypot(W - 2 * t, hAt(t) - hAt(W - t));
+    const ang = -Math.atan2(H - Hr, W);
+    add({ name: 'แผ่นหลังคาตู้ (เอียง)', mat: cm.id, a: L, b: D, bandA: 1, bandB: 0, box: { x: W / 2 - L / 2, y: hAt(W / 2) - st, z: 0, sx: L, sy: t, sz: D }, rotZ: ang, color });
+    add({ name: 'แผ่นหลัง', mat: bm.id, a: H - pl, b: W, bandA: 0, bandB: 0, box: { x: 0, y: pl, z: -bt, sx: W, sy: H - pl, sz: bt }, poly: [[0, pl], [W, pl], [W, Hr], [0, H]], color: shadeHex(color, -0.08) });
+  } else {
+    add({ name: 'แผ่นหลังคาตู้', mat: cm.id, a: W - 2 * t, b: D, bandA: 1, bandB: 0, box: { x: t, y: H - t, z: 0, sx: W - 2 * t, sy: t, sz: D }, color });
+    add({ name: 'แผ่นหลัง', mat: bm.id, a: H - pl, b: W, bandA: 0, bandB: 0, box: { x: 0, y: pl, z: -bt, sx: W, sy: H - pl, sz: bt }, color: shadeHex(color, -0.08) });
+  }
   if (pl > 0) {
     add({ name: 'บังโป๊ฐาน (หน้า)', mat: cm.id, a: W - 2 * t, b: pl, bandA: 1, bandB: 0, box: { x: t, y: 0, z: D - 3 - t, sx: W - 2 * t, sy: pl, sz: t }, color: shadeHex(color, -0.25) });
     add({ name: 'คานฐาน (หลัง)', mat: cm.id, a: W - 2 * t, b: pl, bandA: 0, bandB: 0, box: { x: t, y: 0, z: 2, sx: W - 2 * t, sy: pl, sz: t }, color });
@@ -318,7 +351,8 @@ export function buildPiece(p, materials) {
   p.columns.forEach((c, i) => {
     const x = columnX(p, materials, i);
     if (i > 0) {
-      add({ name: 'แผ่นกั้นช่อง', mat: cm.id, a: Hi, b: D, bandA: 1, bandB: 0, box: { x: x - t, y: y0, z: 0, sx: t, sy: Hi, sz: D }, color });
+      const dH = slope ? r1(hAt(x) - y0 - st) : Hi;
+      add({ name: 'แผ่นกั้นช่อง', mat: cm.id, a: dH, b: D, bandA: 1, bandB: 0, box: { x: x - t, y: y0, z: 0, sx: t, sy: dH, sz: D }, color });
     }
     const hasDoor = sliding || (c.door && c.door !== 'none');
     const setback = hasDoor ? 2 : 0;
@@ -353,7 +387,7 @@ export function buildPiece(p, materials) {
           const fw = rightEdge(i) - leftEdge(i) - 2 * gap;
           // the lowest drawer front also covers the bottom panel; the top one the top panel when it reaches it
           const fy = it.y <= 0.5 ? pl + gap : y0 + it.y + gap;
-          const fyTop = it.y + it.h >= Hi - 0.5 ? H - gap : y0 + it.y + it.h - gap;
+          const fyTop = it.y + it.h >= innerHeight(p, materials, i) - 0.5 ? hAt(rightEdge(i)) - gap : y0 + it.y + it.h - gap;
           add({ name: 'หน้าลิ้นชัก', mat: fm.id, a: fw, b: fyTop - fy, bandA: 2, bandB: 2, box: { x: fx, y: fy, z: D, sx: fw, sy: fyTop - fy, sz: ft }, color: fcolor, role: 'front', anim, handle: 'drawer' });
         } else {
           add({ name: 'หน้าลิ้นชักใน', mat: cm.id, a: bw, b: bh, bandA: 1, bandB: 0, box: { x: bx, y: by, z: D - 3, sx: bw, sy: bh, sz: t }, color: shadeHex(color, -0.05), anim });
@@ -370,7 +404,13 @@ export function buildPiece(p, materials) {
       const dx = leftEdge(i) + gap;
       const dw = rightEdge(i) - leftEdge(i) - 2 * gap;
       const dy = pl + gap;
-      const dh = H - pl - 2 * gap;
+      const dh = (slope ? hAt(dx + dw + gap) : H) - pl - 2 * gap;
+      if (slope) {
+        // fixed sloped panel above the doors, cut to the roof line
+        const l = dx, r = dx + dw, top = dy + dh + gap;
+        const fh = hAt(l) - gap - top;
+        if (fh > 1) add({ name: 'แผงปิดเอียงเหนือบาน', mat: fm.id, a: r1(fh), b: r1(dw), bandA: 2, bandB: 2, box: { x: l, y: top, z: D, sx: dw, sy: fh, sz: ft }, poly: [[l, top], [r, top], [r, hAt(r) - gap], [l, hAt(l) - gap]], color: fcolor, role: 'front' });
+      }
       const leaf = (name, lx, lw, hinge) => {
         const anim = { id: `${p.id}:${c.id}:${hinge}:${lx}`, type: hinge === 'top' ? 'flip' : 'door', hinge, pivot: hinge === 'left' ? lx : hinge === 'right' ? lx + lw : dy + dh };
         hw.hinge += hingesFor(hinge === 'top' ? lw : dh);
@@ -413,7 +453,10 @@ export function buildPiece(p, materials) {
     const ov = 3; // overlap between neighbouring doors
     const pw = (W + (N - 1) * ov) / N;
     const dy = pl + 0.5;
-    const dh = H - pl - 1;
+    const dh = Hr - pl - 1;
+    if (slope) {
+      add({ name: 'แผงปิดเอียงเหนือบาน', mat: fm.id, a: r1(H - Hr), b: W, bandA: 2, bandB: 2, box: { x: 0, y: Hr - 0.5, z: D + ft + 0.6, sx: W, sy: H - Hr, sz: ft }, poly: [[0, Hr - 0.5], [W, Hr - 0.5], [W, Hr - 0.5], [0, H - 0.5]], color: fcolor, role: 'front' });
+    }
     for (let k = 0; k < N; k++) {
       const front = k % 2 === 1;
       const lx = k * (pw - ov);
@@ -538,7 +581,7 @@ export function overlaps(p, materials, c) {
 // Place a new element in the biggest free gap of a column
 export function freeSpot(p, materials, c, kind) {
   const t = matById(materials, p.carcass).t;
-  const Hi = innerHeight(p, materials);
+  const Hi = innerHeight(p, materials, Math.max(0, p.columns.indexOf(c)));
   const size = elementH({ kind }, t);
   const spans = c.items
     .map((it) => [it.y, it.y + elementH(it, t)])
@@ -579,7 +622,7 @@ export const countItems = (c) => ({
 // Lay out a column from counts: drawers stacked at the bottom, hanging space at the top, shelves spread evenly
 export function autoLayout(p, materials, colIndex, counts) {
   const t = matById(materials, p.carcass).t;
-  const Hi = innerHeight(p, materials);
+  const Hi = innerHeight(p, materials, colIndex);
   const drawers = Math.max(0, Math.min(8, counts.drawers));
   let rods = Math.max(0, Math.min(2, counts.rods));
   let shelves = Math.max(0, Math.min(12, counts.shelves));
@@ -655,6 +698,7 @@ export function decorFor(p, materials) {
   const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
   p.columns.forEach((c, i) => {
     const x = columnX(p, materials, i);
+    const Hi = innerHeight(p, materials, i);
     const els = c.items.map((it) => ({ ...it, top: it.y + (it.kind === 'rod' ? 0 : elementH(it, t)) })).sort((a, b) => a.y - b.y);
     els.filter((e) => e.kind === 'shoe').forEach((e) => {
       const n = Math.floor((c.w - 4) / 22);

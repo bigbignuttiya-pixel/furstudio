@@ -12,6 +12,7 @@ import { PiecesPanel, PropsPanel } from './Panels';
 import { CutListView, CostView, QuoteModal } from './CutCost';
 import PhotoMeasure from './PhotoMeasure';
 import Configurator from './Configurator';
+import QuickBuild from './QuickBuild';
 import { HERO_SHOTS, PRODUCTS, PORTFOLIO } from '../customer/showcase';
 import { printQuotation, printCutSheet, downloadCutCsv, downloadBlob, safeName } from './printDocs';
 import { usePersistentState } from '../lib/storage';
@@ -67,6 +68,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
   const [onlySelected, setOnlySelected] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
   const [ghost, setGhost] = useState(null); // palette drag { kind, x, y }
   const dropRef = useRef(null);
   const viewerRef = useRef(null);
@@ -345,7 +347,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
   // ---------- layout ----------
   const tool = 'p-2 rounded-lg hover:bg-stone-100 disabled:opacity-30 text-stone-700';
   const lockIcon = !active && <Lock className="w-3.5 h-3.5" />;
-  const piecesPanel = <PiecesPanel design={design} selectedId={piece?.id} onSelect={selectPiece} onAdd={(id) => addPiece(id)} onMove={movePiece} />;
+  const piecesPanel = <PiecesPanel design={design} selectedId={piece?.id} onSelect={selectPiece} onAdd={(id) => addPiece(id)} onMove={movePiece} onQuick={() => setQuickOpen(true)} />;
   const propsPanel = <PropsPanel piece={piece} design={design} selection={selection} onSelect={setSelection} update={updatePiece} actions={actions} />;
   const isBox = piece?.kind === 'box';
 
@@ -499,6 +501,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
           selectedId={piece?.id}
           onSelect={selectPiece}
           onAdd={(id) => addPiece(id)}
+          onQuick={() => setQuickOpen(true)}
           update={updatePiece}
           undo={undo}
           redo={redo}
@@ -530,6 +533,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
                 photo={design.photo}
                 pricing={design.pricing}
                 notify={notify}
+                onQuick={() => setQuickOpen(true)}
                 onBegin={begin}
                 onChange={(photo) => setDesign((d) => ({ ...d, photo }))}
                 onCreatePiece={({ name: n, W, H }) => {
@@ -552,6 +556,21 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
         </div>
       )}
       {projectsOpen && session && <ProjectsModal code={session.code} notify={notify} onClose={() => setProjectsOpen(false)} onOpen={openProject} />}
+      {quickOpen && (
+        <QuickBuild
+          open
+          materials={materials}
+          onClose={() => setQuickOpen(false)}
+          onCreate={(p) => {
+            change((d) => ({ ...d, items: [...d.items, p] }));
+            selectPiece(p.id);
+            setQuickOpen(false);
+            setTab('3d');
+            setTimeout(() => viewerRef.current?.fit(), 400);
+            notify(`สร้าง "${p.name}" แล้ว`);
+          }}
+        />
+      )}
       {quoteOpen && (
         <QuoteModal
           open

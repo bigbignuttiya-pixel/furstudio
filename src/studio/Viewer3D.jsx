@@ -8,7 +8,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
-import { buildPiece, decorFor, finishById } from './model';
+import { buildPiece, decorFor, finishById, heightAt } from './model';
 
 const OPEN_DOOR = (100 * Math.PI) / 180;
 const OPEN_FLIP = (95 * Math.PI) / 180;
@@ -465,10 +465,20 @@ const Viewer3D = forwardRef(function Viewer3D(
     const multi = !onlySelected && laid.length > 1;
     let lights = 0;
 
-    const addMesh = (parent, box, color, offset, animId, finishId, sel) => {
-      const geo = panelGeometry(box.sx, box.sy, box.sz);
-      const mesh = new THREE.Mesh(geo, s.mats.get(color, finishId));
-      mesh.position.set(box.x + box.sx / 2 - offset[0], box.y + box.sy / 2 - offset[1], box.z + box.sz / 2 - offset[2]);
+    const addMesh = (parent, box, color, offset, animId, finishId, sel, extra = {}) => {
+      let geo;
+      let mesh;
+      if (extra.poly) {
+        const shape = new THREE.Shape(extra.poly.map(([px, py]) => new THREE.Vector2(px, py)));
+        geo = new THREE.ExtrudeGeometry(shape, { depth: Math.max(0.05, box.sz), bevelEnabled: false });
+        mesh = new THREE.Mesh(geo, s.mats.get(color, finishId));
+        mesh.position.set(-offset[0], -offset[1], box.z - offset[2]);
+      } else {
+        geo = panelGeometry(box.sx, box.sy, box.sz);
+        mesh = new THREE.Mesh(geo, s.mats.get(color, finishId));
+        mesh.position.set(box.x + box.sx / 2 - offset[0], box.y + box.sy / 2 - offset[1], box.z + box.sz / 2 - offset[2]);
+        if (extra.rotZ) mesh.rotation.z = extra.rotZ;
+      }
       mesh.castShadow = true;
       mesh.receiveShadow = true;
       if (animId) mesh.userData.animId = animId;
@@ -485,7 +495,7 @@ const Viewer3D = forwardRef(function Viewer3D(
 
       built.parts.forEach((part) => {
         if (!part.anim) {
-          addMesh(g, part.box, part.color, [0, 0, 0], null, part.finish, sel);
+          addMesh(g, part.box, part.color, [0, 0, 0], null, part.finish, sel, { poly: part.poly, rotZ: part.rotZ });
           return;
         }
         const a = part.anim;
@@ -585,7 +595,7 @@ const Viewer3D = forwardRef(function Viewer3D(
           if (lights >= 8) return;
           let x = t;
           for (let k = 0; k < ci; k++) x += piece.columns[k].w + t;
-          const y = piece.H - t - 0.4;
+          const y = heightAt(piece, x + c.w) - t * 1.6 - 0.4;
           const disc = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 0.6, 20), new THREE.MeshStandardMaterial({ color: '#fff6e0', emissive: '#ffe9c4', emissiveIntensity: 2.2 }));
           disc.position.set(x + c.w / 2, y, piece.D * 0.55);
           g.add(disc);
