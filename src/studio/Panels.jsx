@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Plus, Minus, Copy, Trash2, ChevronUp, ChevronDown, Layers, Archive, Shirt, Footprints, ShoppingBasket, GripHorizontal } from 'lucide-react';
 import { TEMPLATES, DOORS, COLORS, ELEMENT_KINDS, elementH, matById, innerHeight, pieceSize } from './model';
 import { FrontDrawing, frontViewBox } from './FrontView';
+import DoorZones from './DoorZones';
 import { inputCls } from '../components/ui';
 
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -257,8 +258,8 @@ export function PropsPanel({ piece, design, selection, onSelect, update, actions
             <div className="rounded-2xl border border-stone-200 p-3 space-y-3 bg-stone-50">
               <div className="grid grid-cols-2 gap-2">
                 <NumberField label="กว้างช่อง" value={col.w} min={10} max={piece.W} onChange={setColWidth} />
-                <label className="block">
-                  <span className="text-xs text-stone-500">ประตู</span>
+                <label className={`block ${col.zones ? 'opacity-40 pointer-events-none' : ''}`}>
+                  <span className="text-xs text-stone-500">ประตู{col.zones ? ' (แยกทีละชั้น)' : ''}</span>
                   <select className={`${inputCls} py-2`} value={col.door} onChange={(e) => setCol((c) => ({ ...c, door: e.target.value }))}>
                     {DOORS.map((d) => (
                       <option key={d.id} value={d.id}>{d.name}</option>
@@ -266,7 +267,8 @@ export function PropsPanel({ piece, design, selection, onSelect, update, actions
                   </select>
                 </label>
               </div>
-              {col.door !== 'none' && col.items.some((i) => i.kind === 'drawer') && <p className="text-[11px] text-stone-500">ลิ้นชักในช่องที่มีบานจะเป็นลิ้นชักใน (อยู่หลังบาน)</p>}
+              {piece.doorStyle !== 'sliding' && <DoorZones piece={piece} materials={materials} ci={ci} update={update} />}
+              {!col.zones && col.door !== 'none' && col.items.some((i) => i.kind === 'drawer') && <p className="text-[11px] text-stone-500">ลิ้นชักในช่องที่มีบานจะเป็นลิ้นชักใน (อยู่หลังบาน)</p>}
               <div className="flex flex-wrap gap-1.5">
                 {Object.entries(ELEMENT_KINDS).map(([k, v]) => {
                   const Icon = ICONS[k];

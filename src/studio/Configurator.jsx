@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { FINISHES, TEMPLATES, autoLayout, countItems, finishById, matById } from './model';
 import { money } from './costing';
+import DoorZones from './DoorZones';
 import { Spinner } from '../components/ui';
 
 const Viewer3D = lazy(() => import('./Viewer3D'));
@@ -209,6 +210,12 @@ export default function Configurator({ design, piece, analysis, selectedId, onSe
         </button>
       </label>
       {doorMode === 'hinged' && (
+        <div className="pt-2">
+          <p className="text-[11px] font-medium text-stone-400 mb-1 flex items-center gap-1"><DoorOpen className="w-3.5 h-3.5" /> บานประตูช่องนี้</p>
+          <DoorZones piece={piece} materials={materials} ci={ci} update={update} compact />
+        </div>
+      )}
+      {doorMode === 'hinged' && !column.zones && (
         <label className="flex items-center gap-2 pt-2 text-sm text-stone-600">
           <DoorOpen className="w-4 h-4 text-stone-400" /> บานช่องนี้
           <select className="ml-auto rounded-lg border border-stone-200 px-2 py-1 text-xs bg-white" value={column.door} onChange={(e) => update((p) => ({ ...p, columns: p.columns.map((c, i) => (i === ci ? { ...c, door: e.target.value } : c)) }))}>

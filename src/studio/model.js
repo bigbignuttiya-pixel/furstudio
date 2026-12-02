@@ -354,7 +354,10 @@ export function buildPiece(p, materials) {
       const dH = slope ? r1(hAt(x) - y0 - st) : Hi;
       add({ name: 'แผ่นกั้นช่อง', mat: cm.id, a: dH, b: D, bandA: 1, bandB: 0, box: { x: x - t, y: y0, z: 0, sx: t, sy: dH, sz: D }, color });
     }
-    const hasDoor = sliding || (c.door && c.door !== 'none');
+    // Doors per compartment (c.zones[k] for the space between shelves k-1 and k), or one door for the whole column
+    const comps = c.zones ? compartments(p, materials, i).map((z, k) => ({ ...z, door: c.zones[k] || 'none' })) : null;
+    const zoneDoor = (y) => (comps ? comps.find((z) => y >= z.lo - 0.1 && y < z.hi)?.door || 'none' : c.door || 'none');
+    const hasDoor = sliding || (comps ? comps.some((z) => z.door !== 'none') : c.door && c.door !== 'none');
     const setback = hasDoor ? 2 : 0;
 
     c.items.forEach((it) => {
@@ -373,6 +376,8 @@ export function buildPiece(p, materials) {
         hw.rodCm += c.w;
         extras.push({ type: 'rod', from: [x, y0 + it.y, D / 2], to: [x + c.w, y0 + it.y, D / 2] });
       } else if (it.kind === 'drawer') {
+        // eslint-disable-next-line no-shadow
+        const hasDoor = sliding || zoneDoor(it.y) !== 'none';
         const anim = { id: `${p.id}:${it.id}`, type: 'drawer', dz: Math.max(15, (D - 5) * 0.75) };
         const bd = Math.max(20, Math.floor((D - 5 - (hasDoor ? 3 : 0)) / 5) * 5); // drawer box depth
         const bh = Math.max(6, it.h - 5);
@@ -403,29 +408,43 @@ export function buildPiece(p, materials) {
     if (hasDoor && !sliding) {
       const dx = leftEdge(i) + gap;
       const dw = rightEdge(i) - leftEdge(i) - 2 * gap;
-      const dy = pl + gap;
-      const dh = (slope ? hAt(dx + dw + gap) : H) - pl - 2 * gap;
-      if (slope) {
-        // fixed sloped panel above the doors, cut to the roof line
-        const l = dx, r = dx + dw, top = dy + dh + gap;
-        const fh = hAt(l) - gap - top;
-        if (fh > 1) add({ name: 'แผงปิดเอียงเหนือบาน', mat: fm.id, a: r1(fh), b: r1(dw), bandA: 2, bandB: 2, box: { x: l, y: top, z: D, sx: dw, sy: fh, sz: ft }, poly: [[l, top], [r, top], [r, hAt(r) - gap], [l, hAt(l) - gap]], color: fcolor, role: 'front' });
-      }
-      const leaf = (name, lx, lw, hinge) => {
-        const anim = { id: `${p.id}:${c.id}:${hinge}:${lx}`, type: hinge === 'top' ? 'flip' : 'door', hinge, pivot: hinge === 'left' ? lx : hinge === 'right' ? lx + lw : dy + dh };
-        hw.hinge += hingesFor(hinge === 'top' ? lw : dh);
-        hw.handle += 1;
-        add({ name, mat: fm.id, a: dh, b: lw, bandA: 2, bandB: 2, box: { x: lx, y: dy, z: D, sx: lw, sy: dh, sz: ft }, color: fcolor, role: 'front', anim, handle: hinge });
-      };
-      if (c.door === 'double') {
-        const lw = dw / 2 - gap / 2;
-        leaf('บานประตู', dx, lw, 'left');
-        leaf('บานประตู', dx + lw + gap, lw, 'right');
-      } else if (c.door === 'flip') {
-        leaf('บานยก', dx, dw, 'top');
-      } else {
-        leaf('บานประตู', dx, dw, c.door);
-      }
+      const topY = (slope ? hAt(dx + dw + gap) : H) - gap;
+      const Hic = innerHeight(p, materials, i);
+      const zones = comps
+        ? comps.filter((z) => z.door !== 'none').map((z) => ({
+            door: z.door,
+            dy: z.lo <= 0.5 ? pl + gap : y0 + z.lo - t / 2 + gap,
+            top: z.hi >= Hic - 0.5 ? topY : y0 + z.hi + t / 2 - gap,
+            last: z.hi >= Hic - 0.5,
+            k: z.k,
+          }))
+        : [{ door: c.door, dy: pl + gap, top: topY, last: true, k: 'all' }];
+      zones.forEach((z) => {
+        const dy = z.dy;
+        const dh = z.top - dy;
+        if (dh < 4) return;
+        if (slope && z.last) {
+          // fixed sloped panel above the doors, cut to the roof line
+          const l = dx, r = dx + dw, top = z.top + gap;
+          const fh = hAt(l) - gap - top;
+          if (fh > 1) add({ name: 'แผงปิดเอียงเหนือบาน', mat: fm.id, a: r1(fh), b: r1(dw), bandA: 2, bandB: 2, box: { x: l, y: top, z: D, sx: dw, sy: fh, sz: ft }, poly: [[l, top], [r, top], [r, hAt(r) - gap], [l, hAt(l) - gap]], color: fcolor, role: 'front' });
+        }
+        const leaf = (name, lx, lw, hinge) => {
+          const anim = { id: `${p.id}:${c.id}:${z.k}:${hinge}:${lx}`, type: hinge === 'top' ? 'flip' : 'door', hinge, pivot: hinge === 'left' ? lx : hinge === 'right' ? lx + lw : dy + dh };
+          hw.hinge += hingesFor(hinge === 'top' ? lw : dh);
+          hw.handle += 1;
+          add({ name, mat: fm.id, a: r1(dh), b: lw, bandA: 2, bandB: 2, box: { x: lx, y: dy, z: D, sx: lw, sy: dh, sz: ft }, color: fcolor, role: 'front', anim, handle: hinge });
+        };
+        if (z.door === 'double') {
+          const lw = dw / 2 - gap / 2;
+          leaf('บานประตู', dx, lw, 'left');
+          leaf('บานประตู', dx + lw + gap, lw, 'right');
+        } else if (z.door === 'flip') {
+          leaf('บานยก', dx, dw, 'top');
+        } else {
+          leaf('บานประตู', dx, dw, z.door);
+        }
+      });
     }
   });
 
@@ -567,6 +586,22 @@ function finish(p, parts, hw, extras, outer) {
       outerH: p.H + (p.countertop ? 3 : 0),
     },
   };
+}
+
+// Spaces between the shelves of column i, bottom to top ({ k, lo, hi } in cm above the inner floor)
+export function compartments(p, materials, i) {
+  const c = p.columns?.[i];
+  if (!c) return [];
+  const t = matById(materials, p.carcass).t;
+  const Hi = innerHeight(p, materials, i);
+  const shelves = c.items.filter((it) => it.kind === 'shelf').map((it) => it.y).sort((a, b) => a - b);
+  const out = [];
+  let lo = 0;
+  [...shelves, Hi].forEach((y, k) => {
+    out.push({ k, lo: r1(lo), hi: r1(k === shelves.length ? Hi : y) });
+    lo = y + t;
+  });
+  return out;
 }
 
 // Collision check for the 2D editor: elements overlapping in the same column
