@@ -224,7 +224,7 @@ export default function FrontView({ piece, materials, showDoors, selection, onSe
                   const max = it.kind === 'rod' ? Hi - 5 : Hi - h;
                   const hitPad = it.kind === 'shelf' ? 2.5 : 0;
                   // with doors shown only the drawer fronts in door-less columns are visible
-                  if (showDoors && c.door !== 'none') return null;
+                  if (showDoors && !c.zones && c.door !== 'none') return null;
                   return (
                     <g key={it.id}>
                       {(sel || bad.has(it.id)) && (
