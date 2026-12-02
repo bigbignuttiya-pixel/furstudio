@@ -95,7 +95,7 @@ function FinishSwatches({ value, onChange, front, allowNone }) {
   );
 }
 
-export default function Configurator({ design, piece, analysis, selectedId, onSelect, onAdd, update, undo, redo, canUndo, canRedo, onQuote, onSnapshot, onSaveImage, viewerRef, locked, onQuick }) {
+export default function Configurator({ design, piece, analysis, selectedId, onSelect, onAdd, update, undo, redo, canUndo, canRedo, onQuote, onSnapshot, onSaveImage, viewerRef, locked, onQuick, onRemove }) {
   const materials = design.pricing.materials;
   const [col, setCol] = useState(0);
   const [allOpen, setAllOpen] = useState(false);
@@ -107,6 +107,7 @@ export default function Configurator({ design, piece, analysis, selectedId, onSe
   const [addOpen, setAddOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState('inside');
   const azTimer = useRef(0);
+  const pressRef = useRef(null);
   const [tour, setTour] = useState(() => {
     try {
       return !localStorage.getItem('furniture:tour');
@@ -269,11 +270,38 @@ export default function Configurator({ design, piece, analysis, selectedId, onSe
 
   const pieceBar = (
     <div className={`${card} p-1.5 flex items-center gap-1 max-w-full overflow-x-auto`}>
-      {design.items.map((p, i) => (
-        <button key={p.id} onClick={() => onSelect(p.id)} className={`shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition ${p.id === selectedId ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow' : 'text-stone-600 hover:bg-stone-100'}`}>
-          {i + 1}. {p.name}
-        </button>
-      ))}
+      {design.items.map((p, i) => {
+        const sel = p.id === selectedId;
+        // press and hold a chip to delete that piece
+        const hold = (e) => {
+          pressRef.current = setTimeout(() => {
+            pressRef.current = 'fired';
+            if (navigator.vibrate) navigator.vibrate(30);
+            onRemove(p.id);
+          }, 650);
+        };
+        const release = () => {
+          if (pressRef.current && pressRef.current !== 'fired') clearTimeout(pressRef.current);
+        };
+        return (
+          <span key={p.id} className={`shrink-0 inline-flex items-center rounded-xl text-xs font-medium transition select-none ${sel ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow' : 'text-stone-600 hover:bg-stone-100'}`}>
+            <button
+              onPointerDown={hold}
+              onPointerUp={release}
+              onPointerLeave={release}
+              onContextMenu={(e) => e.preventDefault()}
+              onClick={() => (pressRef.current === 'fired' ? (pressRef.current = null) : onSelect(p.id))}
+              className="pl-3 pr-1.5 py-1.5"
+              title="แตะเพื่อเลือก · กดค้างเพื่อลบ"
+            >
+              {i + 1}. {p.name}
+            </button>
+            <button onClick={() => onRemove(p.id)} className={`pr-2 pl-0.5 py-1.5 ${sel ? 'text-white/80 hover:text-white' : 'text-stone-400 hover:text-rose-600'}`} aria-label={`ลบ ${p.name}`} title="ลบชิ้นนี้">
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </span>
+        );
+      })}
       <div className="relative shrink-0">
         <button onClick={() => setAddOpen((v) => !v)} className="px-3 py-1.5 rounded-xl text-xs font-medium text-orange-700 hover:bg-orange-50 inline-flex items-center gap-1">
           <Plus className="w-3.5 h-3.5" /> เพิ่ม <ChevronDown className="w-3 h-3" />

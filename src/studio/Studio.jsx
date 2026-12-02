@@ -134,6 +134,16 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
       return { ...d, items };
     });
 
+  // Delete one piece right away; the undo button (or Ctrl+Z) brings it back
+  const removePiece = (id) => {
+    const target = design.items.find((p) => p.id === id);
+    if (!target) return;
+    const rest = design.items.filter((p) => p.id !== id);
+    change((d) => ({ ...d, items: d.items.filter((p) => p.id !== id) }));
+    if (id === piece?.id) selectPiece(rest[0]?.id || null);
+    notify(`ลบ "${target.name}" แล้ว — กดปุ่มย้อนกลับ ↶ เพื่อเอาคืน`, 'info');
+  };
+
   const actions = {
     duplicate: () => {
       const copy = { ...structuredClone(piece), id: uid(), name: `${piece.name} (สำเนา)` };
@@ -146,12 +156,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
       });
       selectPiece(copy.id);
     },
-    remove: () => {
-      if (!window.confirm(`ลบ "${piece.name}"?`)) return;
-      const rest = design.items.filter((p) => p.id !== piece.id);
-      change((d) => ({ ...d, items: d.items.filter((p) => p.id !== piece.id) }));
-      selectPiece(rest[0]?.id || null);
-    },
+    remove: () => removePiece(piece.id),
     addColumn: () => {
       const ci = selection.col ?? piece.columns.length - 1;
       updatePiece((p) => {
@@ -347,7 +352,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
   // ---------- layout ----------
   const tool = 'p-2 rounded-lg hover:bg-stone-100 disabled:opacity-30 text-stone-700';
   const lockIcon = !active && <Lock className="w-3.5 h-3.5" />;
-  const piecesPanel = <PiecesPanel design={design} selectedId={piece?.id} onSelect={selectPiece} onAdd={(id) => addPiece(id)} onMove={movePiece} onQuick={() => setQuickOpen(true)} />;
+  const piecesPanel = <PiecesPanel design={design} selectedId={piece?.id} onSelect={selectPiece} onAdd={(id) => addPiece(id)} onMove={movePiece} onQuick={() => setQuickOpen(true)} onRemove={removePiece} />;
   const propsPanel = <PropsPanel piece={piece} design={design} selection={selection} onSelect={setSelection} update={updatePiece} actions={actions} />;
   const isBox = piece?.kind === 'box';
 
@@ -502,6 +507,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
           onSelect={selectPiece}
           onAdd={(id) => addPiece(id)}
           onQuick={() => setQuickOpen(true)}
+          onRemove={removePiece}
           update={updatePiece}
           undo={undo}
           redo={redo}
@@ -534,6 +540,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
                 pricing={design.pricing}
                 notify={notify}
                 onQuick={() => setQuickOpen(true)}
+          onRemove={removePiece}
                 onBegin={begin}
                 onChange={(photo) => setDesign((d) => ({ ...d, photo }))}
                 onCreatePiece={({ name: n, W, H }) => {
