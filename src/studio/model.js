@@ -377,7 +377,8 @@ export function buildPiece(p, materials) {
         extras.push({ type: 'rod', from: [x, y0 + it.y, D / 2], to: [x + c.w, y0 + it.y, D / 2] });
       } else if (it.kind === 'drawer') {
         // eslint-disable-next-line no-shadow
-        const hasDoor = sliding || zoneDoor(it.y) !== 'none';
+        // a drawer with its own front (outer) stays outside even in a space that has a door
+        const hasDoor = sliding || (zoneDoor(it.y) !== 'none' && !it.outer);
         const anim = { id: `${p.id}:${it.id}`, type: 'drawer', dz: Math.max(15, (D - 5) * 0.75) };
         const bd = Math.max(20, Math.floor((D - 5 - (hasDoor ? 3 : 0)) / 5) * 5); // drawer box depth
         const bh = Math.max(6, it.h - 5);
@@ -417,10 +418,16 @@ export function buildPiece(p, materials) {
             top: z.hi >= Hic - 0.5 ? topY : y0 + z.hi + t / 2 - gap,
             last: z.hi >= Hic - 0.5,
             k: z.k,
+            lo: z.lo,
+            hi: z.hi,
           }))
-        : [{ door: c.door, dy: pl + gap, top: topY, last: true, k: 'all' }];
+        : [{ door: c.door, dy: pl + gap, top: topY, last: true, k: 'all', lo: 0, hi: Hic }];
       zones.forEach((z) => {
-        const dy = z.dy;
+        // drawers with their own fronts at the bottom of this space: the door starts above them
+        const outerTop = c.items
+          .filter((it) => it.kind === 'drawer' && it.outer && it.y >= z.lo - 0.1 && it.y < z.hi)
+          .reduce((a, it) => Math.max(a, it.y + it.h), -1);
+        const dy = outerTop >= 0 ? y0 + outerTop + gap : z.dy;
         const dh = z.top - dy;
         if (dh < 4) return;
         if (slope && z.last) {
@@ -667,7 +674,7 @@ export function autoLayout(p, materials, colIndex, counts) {
   let yb = 0;
   const stack = (kind, n, h) => {
     for (let k = 0; k < n; k++) {
-      items.push({ id: uid(), kind, y: r1(yb), h });
+      items.push({ id: uid(), kind, y: r1(yb), h, ...(kind === 'drawer' ? { outer: true } : {}) });
       yb += h + 0.5;
     }
   };
