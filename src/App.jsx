@@ -253,9 +253,10 @@ export default function App() {
   const openBuy = (planId, reason) => setBuy({ planId, reason });
   // Paid feature tapped without an active code: follow a pending payment, otherwise offer the packages
   const needAccess = (reason) => ((session ? session.payments.some((p) => p.status === 'Pending') : claims.length > 0) && !active ? (window.location.hash = '#account') : openBuy(undefined, reason));
-  const navLink = (id, label, Icon) => (
-    <a href={`#${id === 'home' ? '' : id}`} className={`inline-flex items-center gap-1.5 text-sm px-2.5 py-1.5 rounded-xl transition ${page === id ? 'text-white font-medium bg-white/10 ring-1 ring-white/15' : 'text-stone-400 hover:text-white hover:bg-white/5'}`}>
+  const navLink = (id, label, Icon, short = label) => (
+    <a href={`#${id === 'home' ? '' : id}`} className={`inline-flex flex-col sm:flex-row items-center gap-0.5 sm:gap-1.5 text-sm px-2 sm:px-2.5 py-1.5 rounded-xl transition ${page === id ? 'text-white font-medium bg-white/10 ring-1 ring-white/15' : 'text-stone-400 hover:text-white hover:bg-white/5'}`}>
       <Icon className="w-4 h-4" /> <span className="hidden sm:inline">{label}</span>
+      <span className="sm:hidden text-[10px] leading-none">{short}</span>
     </a>
   );
 
@@ -270,9 +271,9 @@ export default function App() {
               <span className="hidden sm:block text-[10px] tracking-[0.3em] text-orange-300">FORMA STUDIO</span>
             </span>
           </a>
-          {navLink('studio', 'ออกแบบเฟอร์นิเจอร์', Hammer)}
-          {navLink('design', 'จัดห้อง', PencilRuler)}
-          {navLink('account', session ? (active ? `ใช้ได้ถึง ${session.account.expiresAt.slice(5, 10).split('-').reverse().join('/')}` : 'บัญชีของฉัน') : 'เข้าใช้งาน', UserRound)}
+          {navLink('studio', 'ออกแบบเฟอร์นิเจอร์', Hammer, 'ออกแบบ')}
+          {navLink('design', 'จัดห้อง', PencilRuler, 'จัดห้อง')}
+          {navLink('account', session ? (active ? `ใช้ได้ถึง ${session.account.expiresAt.slice(5, 10).split('-').reverse().join('/')}` : 'บัญชีของฉัน') : 'เข้าใช้งาน', UserRound, session ? 'บัญชี' : 'เข้าใช้')}
           {!active && (
             <button onClick={() => openBuy()} className="whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold text-stone-950 bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 hover:shadow-[0_0_30px_-6px_rgba(251,146,60,.9)] transition">
               ซื้อแพ็กเกจ
