@@ -107,6 +107,21 @@ export default function Configurator({ design, piece, analysis, selectedId, onSe
   const [addOpen, setAddOpen] = useState(false);
   const [mobileTab, setMobileTab] = useState('inside');
   const azTimer = useRef(0);
+  const [tour, setTour] = useState(() => {
+    try {
+      return !localStorage.getItem('furniture:tour');
+    } catch {
+      return false;
+    }
+  });
+  const endTour = () => {
+    setTour(false);
+    try {
+      localStorage.setItem('furniture:tour', '1');
+    } catch {
+      /* private mode */
+    }
+  };
   const [pt, setPt] = useState(null); // { progress } while rendering
   const [photo, setPhoto] = useState(null); // finished photoreal image
   const cancelRef = useRef(false);
@@ -380,6 +395,30 @@ export default function Configurator({ design, piece, analysis, selectedId, onSe
         <div className="hidden lg:block absolute left-4 bottom-4">{priceCard}</div>
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 lg:bottom-4">{toolbar}</div>
         <div className="hidden lg:block absolute right-4 bottom-4">{zoomCtl}</div>
+        {tour && (
+          <div className="absolute inset-0 z-30 bg-stone-900/55 backdrop-blur-[2px] grid place-items-center p-4">
+            <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
+              <p className="text-xs tracking-[0.25em] text-orange-600">เริ่มต้นใน 3 ขั้น</p>
+              <h2 className="text-xl font-semibold mt-1">ออกแบบเฟอร์นิเจอร์ของคุณ</h2>
+              <ol className="mt-4 space-y-3">
+                {[
+                  ['เลือกแบบ', 'กด "+ เพิ่ม" ด้านบนซ้าย เลือกตู้ เตียง โต๊ะ เก้าอี้'],
+                  ['ปรับขนาด สี และภายใน', 'ใช้การ์ด "ขนาด" "ประตูและวัสดุ" และ "จัดภายในตู้" — หมุนดูด้วยนิ้วหรือเมาส์'],
+                  ['ดูต้นทุนและเอกสาร', 'ราคาอยู่มุมซ้ายล่าง · แท็บ "ใบตัดไม้" และ "ต้นทุน / ใบเสนอราคา" ด้านบน'],
+                ].map(([t, d], i) => (
+                  <li key={t} className="flex gap-3">
+                    <span className="w-8 h-8 shrink-0 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 text-white font-bold grid place-items-center">{i + 1}</span>
+                    <span>
+                      <b className="block text-sm">{t}</b>
+                      <span className="text-sm text-stone-500">{d}</span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <button onClick={endTour} className="mt-5 w-full rounded-2xl py-3 text-sm font-semibold text-white bg-gradient-to-r from-amber-500 to-orange-600">เริ่มออกแบบ</button>
+            </div>
+          </div>
+        )}
         {pt && (
           <div className="absolute top-20 left-1/2 -translate-x-1/2 z-20 w-[min(92%,360px)] rounded-2xl bg-stone-900/90 text-white backdrop-blur p-4 shadow-2xl">
             <p className="text-sm font-medium flex items-center gap-2"><Aperture className="w-4 h-4 text-orange-300 animate-spin" /> กำลังเรนเดอร์ภาพสมจริง… {Math.round(pt.progress * 100)}%</p>
