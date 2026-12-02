@@ -12,7 +12,7 @@ const TYPES = [
 ];
 const r1 = (n) => Math.round(n * 10) / 10;
 
-function HeightInput({ value, onCommit, disabled }) {
+export function HeightInput({ value, onCommit, disabled }) {
   const [text, setText] = useState(String(value));
   useEffect(() => setText(String(value)), [value]);
   const commit = () => {
@@ -71,7 +71,7 @@ export default function DoorZones({ piece, materials, ci, update, compact }) {
       const used = x.items.filter((it) => it.kind === 'drawer' && it.y >= z.lo - 0.1 && it.y < z.hi).reduce((a, it) => Math.max(a, it.y + it.h + 0.5), z.lo);
       const h = Math.min(20, r1(z.hi - used - 0.5));
       if (h < 8) return x;
-      return { ...x, items: [...x.items, { id: uid(), kind: 'drawer', y: r1(used), h }] };
+      return { ...x, items: [...x.items, { id: uid(), kind: 'drawer', y: r1(used), h, outer: true }] };
     });
   const inside = (z) => {
     const its = c.items.filter((it) => it.kind !== 'shelf' && it.y >= z.lo - 0.1 && it.y < z.hi);

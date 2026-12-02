@@ -181,7 +181,7 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
       const id = uid();
       const h = ELEMENT_KINDS[kind]?.defaultH || 0;
       const at = y == null ? freeSpot(piece, materials, col, kind) : Math.max(0, y - h / 2);
-      updatePiece((p) => ({ ...p, columns: p.columns.map((c, i) => (i === idx ? { ...c, items: [...c.items, { id, kind, y: Math.round(at), h }] } : c)) }));
+      updatePiece((p) => ({ ...p, columns: p.columns.map((c, i) => (i === idx ? { ...c, items: [...c.items, { id, kind, y: Math.round(at), h, ...(kind === 'drawer' ? { outer: true } : {}) }] } : c)) }));
       setSelection({ col: idx, item: id });
     },
     removeElement: (ci, id) => {

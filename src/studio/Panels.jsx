@@ -4,6 +4,7 @@ import { Plus, Minus, Copy, Trash2, ChevronUp, ChevronDown, Layers, Archive, Shi
 import { TEMPLATES, DOORS, COLORS, ELEMENT_KINDS, elementH, matById, innerHeight, pieceSize } from './model';
 import { FrontDrawing, frontViewBox } from './FrontView';
 import DoorZones from './DoorZones';
+import ElementList from './ElementList';
 import { inputCls } from '../components/ui';
 
 const r1 = (n) => Math.round(n * 10) / 10;
@@ -282,28 +283,7 @@ export function PropsPanel({ piece, design, selection, onSelect, update, actions
               {col.items.length === 0 ? (
                 <p className="text-xs text-stone-500">ช่องว่าง — เพิ่มชั้น ลิ้นชัก หรือราวแขวน</p>
               ) : (
-                <ul className="space-y-1.5">
-                  {[...col.items].sort((a, b) => b.y - a.y).map((it) => {
-                    const Icon = ICONS[it.kind];
-                    const sel = selection.item === it.id;
-                    const max = it.kind === 'rod' ? Hi - 5 : Hi - elementH(it, t);
-                    return (
-                      <li key={it.id} className={`rounded-xl border bg-white p-2 ${sel ? 'border-amber-600' : 'border-stone-200'}`} onClick={() => onSelect({ col: ci, item: it.id })}>
-                        <div className="flex items-center gap-2">
-                          <Icon className="w-4 h-4 text-stone-500 shrink-0" />
-                          <span className="text-xs font-medium w-14 shrink-0">{ELEMENT_KINDS[it.kind].name}</span>
-                          <div className="flex-1 grid grid-cols-2 gap-1.5">
-                            <NumberField label="สูงจากพื้นตู้" value={it.y} min={0} max={max} onChange={(v) => setCol((c) => ({ ...c, items: c.items.map((x) => (x.id === it.id ? { ...x, y: v } : x)) }))} />
-                            {it.kind === 'drawer' && <NumberField label="สูงลิ้นชัก" value={it.h} min={8} max={60} onChange={(v) => setCol((c) => ({ ...c, items: c.items.map((x) => (x.id === it.id ? { ...x, h: v } : x)) }))} />}
-                          </div>
-                          <button onClick={(e) => (e.stopPropagation(), actions.removeElement(ci, it.id))} className="p-1.5 text-stone-400 hover:text-rose-600" aria-label="ลบ">
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        </div>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <ElementList piece={piece} materials={materials} ci={ci} update={update} selectedItem={selection.item} onSelect={(id) => onSelect({ col: ci, item: id })} />
               )}
               <p className="text-[11px] text-stone-500">ความสูงภายในช่อง {r1(Hi)} ซม. · ลากชิ้นในภาพขึ้น-ลงเพื่อย้าย</p>
             </div>

@@ -7,6 +7,7 @@ import {
 import { FINISHES, TEMPLATES, autoLayout, countItems, finishById, matById } from './model';
 import { money } from './costing';
 import DoorZones from './DoorZones';
+import ElementList from './ElementList';
 import { Spinner } from '../components/ui';
 
 const Viewer3D = lazy(() => import('./Viewer3D'));
@@ -227,7 +228,14 @@ export default function Configurator({ design, piece, analysis, selectedId, onSe
           </select>
         </label>
       )}
-      <p className="text-[11px] text-stone-400 mt-2">ปรับตำแหน่งละเอียด / ลากชั้น ได้ที่แท็บ "ออกแบบ 2D"</p>
+      <details className="mt-3 group">
+        <summary className="cursor-pointer list-none text-[11px] font-medium text-stone-500 flex items-center gap-1">
+          <Layers className="w-3.5 h-3.5" /> ปรับความสูงชั้นวาง / ลิ้นชัก ทีละชิ้น <ChevronDown className="w-3 h-3 ml-auto group-open:rotate-180 transition" />
+        </summary>
+        <div className="mt-2">
+          <ElementList piece={piece} materials={materials} ci={ci} update={update} />
+        </div>
+      </details>
     </div>
   ) : (
     <p className="px-4 pb-4 text-sm text-stone-500">{piece ? 'ชิ้นนี้ไม่มีการจัดภายใน — ปรับขนาดและวัสดุได้ด้านขวา' : 'เพิ่มเฟอร์นิเจอร์เพื่อเริ่มต้น'}</p>
