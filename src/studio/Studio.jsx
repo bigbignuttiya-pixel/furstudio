@@ -44,7 +44,7 @@ function migrate(d) {
   const src = d && typeof d === 'object' ? d : base;
   const materials = Array.isArray(src.pricing?.materials) && src.pricing.materials.length ? src.pricing.materials : DEFAULT_MATERIALS;
   const pricing = { ...DEFAULT_PRICING, ...(src.pricing || {}), materials };
-  const items = (Array.isArray(src.items) ? src.items : base.items).filter((p) => p && ['box', 'table', 'bed'].includes(p.kind)).map((p) => normalizePiece({ ...newPiece(p.template || 'box'), ...p }, materials));
+  const items = (Array.isArray(src.items) ? src.items : base.items).filter((p) => p && ['box', 'table', 'bed', 'chair'].includes(p.kind)).map((p) => normalizePiece({ ...newPiece(p.template || 'box'), ...p }, materials));
   return { version: 1, kind: 'studio', room: { kind: 'studio' }, items, pricing, photo: src.photo || null };
 }
 
@@ -186,6 +186,18 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
   // Landing page "ออกแบบชิ้นนี้": #studio?showcase=<id> adds that sample's pieces to the project
   useEffect(() => {
     const open = () => {
+      // #studio?tpl=<templateId> (inspiration gallery): add one piece from a template
+      const t = window.location.hash.match(/^#studio\?tpl=([\w-]+)/);
+      if (t) {
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#studio`);
+        const p = newPiece(t[1]);
+        change((d) => ({ ...d, items: [...d.items, p] }));
+        selectPiece(p.id);
+        setTab('3d');
+        notify(`เพิ่ม "${p.name}" แล้ว — ปรับขนาด สี และวัสดุให้เหมือนรูปได้เลย`);
+        setTimeout(() => viewerRef.current?.fit(), 400);
+        return;
+      }
       const m = window.location.hash.match(/^#studio\?showcase=([\w-]+)/);
       if (!m) return;
       window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#studio`);

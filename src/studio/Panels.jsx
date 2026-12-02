@@ -157,7 +157,7 @@ export function PropsPanel({ piece, design, selection, onSelect, update, actions
 
       <div className="grid grid-cols-3 gap-2">
         <NumberField label={piece.kind === 'bed' ? 'กว้างที่นอน' : 'กว้าง'} value={piece.W} min={20} max={600} onChange={(v) => set({ W: v })} />
-        <NumberField label={piece.kind === 'bed' ? 'สูงพื้นเตียง' : 'สูง'} value={piece.H} min={piece.kind === 'bed' ? 15 : 20} max={300} onChange={(v) => set({ H: v })} />
+        <NumberField label={piece.kind === 'bed' ? 'สูงพื้นเตียง' : piece.kind === 'chair' ? 'สูงที่นั่ง' : 'สูง'} value={piece.H} min={piece.kind === 'bed' ? 15 : 20} max={300} onChange={(v) => set({ H: v })} />
         <NumberField label={piece.kind === 'bed' ? 'ยาวที่นอน' : 'ลึก'} value={piece.D} min={15} max={piece.kind === 'bed' ? 230 : 120} onChange={(v) => set({ D: v })} />
       </div>
 
@@ -182,6 +182,7 @@ export function PropsPanel({ piece, design, selection, onSelect, update, actions
           <NumberField label="บังตา (0 = ไม่มี)" value={piece.apron || 0} min={0} max={60} onChange={(v) => set({ apron: v })} />
         </div>
       )}
+      {piece.kind === 'chair' && <NumberField label="ความสูงพนักพิง (0 = ไม่มี)" value={piece.backH || 0} min={0} max={80} onChange={(v) => set({ backH: v })} />}
       {piece.kind === 'bed' && <NumberField label="ความสูงหัวเตียง" value={piece.headH || 100} min={30} max={180} onChange={(v) => set({ headH: v })} />}
 
       <div className="space-y-2">

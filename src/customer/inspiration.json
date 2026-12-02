@@ -1,0 +1,581 @@
+{
+ "source": "Pixabay",
+ "fetchedAt": "2026-12-02T06:12:46.692Z",
+ "categories": [
+  {
+   "id": "wardrobe",
+   "name": "ตู้เสื้อผ้า",
+   "tpl": "wardrobe3"
+  },
+  {
+   "id": "builtin",
+   "name": "บิวท์อิน",
+   "tpl": "wardrobeCorner"
+  },
+  {
+   "id": "kitchen",
+   "name": "ตู้ครัว",
+   "tpl": "kitchenBase"
+  },
+  {
+   "id": "cabinet",
+   "name": "ตู้ / ชั้นวาง",
+   "tpl": "bookshelf"
+  },
+  {
+   "id": "tv",
+   "name": "ตู้ทีวี / ไซด์บอร์ด",
+   "tpl": "sideboard"
+  },
+  {
+   "id": "bed",
+   "name": "เตียง",
+   "tpl": "bed6"
+  },
+  {
+   "id": "chair",
+   "name": "เก้าอี้",
+   "tpl": "chair"
+  },
+  {
+   "id": "table",
+   "name": "โต๊ะ",
+   "tpl": "dining"
+  },
+  {
+   "id": "desk",
+   "name": "โต๊ะทำงาน",
+   "tpl": "desk"
+  }
+ ],
+ "items": [
+  {
+   "id": "px-5961193",
+   "cat": "wardrobe",
+   "img": "/inspiration/wardrobe-5961193.jpg",
+   "w": 6016,
+   "h": 4016,
+   "tags": "wardrobe, coat hanger, dressing room, garment racks, fashion, garment, hangers, clothes, clothing, wardrobe, wardrobe, clothes, clothes, clothes, clothes, clothes, clothing, clothing",
+   "user": "congerdesign",
+   "page": "https://pixabay.com/photos/wardrobe-coat-hanger-dressing-room-5961193/",
+   "tpl": "wardrobe3"
+  },
+  {
+   "id": "px-8111336",
+   "cat": "wardrobe",
+   "img": "/inspiration/wardrobe-8111336.jpg",
+   "w": 4000,
+   "h": 2731,
+   "tags": "ai generated, dressing room, walk-in closet, clothes, interior design, dressing room, dressing room, dressing room, dressing room, dressing room",
+   "user": "Fabien_Raquidel",
+   "page": "https://pixabay.com/photos/ai-generated-dressing-room-8111336/",
+   "tpl": "wardrobe3"
+  },
+  {
+   "id": "px-1137941",
+   "cat": "wardrobe",
+   "img": "/inspiration/wardrobe-1137941.jpg",
+   "w": 1920,
+   "h": 1080,
+   "tags": "dressing room, wardrobe, design, home interior, wardrobe, wardrobe, wardrobe, wardrobe, wardrobe",
+   "user": "lrainero",
+   "page": "https://pixabay.com/photos/dressing-room-wardrobe-design-1137941/",
+   "tpl": "wardrobe3"
+  },
+  {
+   "id": "px-4730589",
+   "cat": "wardrobe",
+   "img": "/inspiration/wardrobe-4730589.jpg",
+   "w": 3001,
+   "h": 2304,
+   "tags": "closet, hall, the corridor, apartment, apartments, house, lodging, real estate, housing, interior design, designers, hallway, closet, closet, closet, closet, closet, hallway",
+   "user": "Sunriseforever",
+   "page": "https://pixabay.com/photos/closet-hall-the-corridor-apartment-4730589/",
+   "tpl": "wardrobe3"
+  },
+  {
+   "id": "px-7132493",
+   "cat": "builtin",
+   "img": "/inspiration/builtin-7132493.jpg",
+   "w": 4499,
+   "h": 3000,
+   "tags": "interior design, bedroom, furniture, cabinets, room, interior, bed, home decoration, home decor, home, house, real estate, modern, decor, luxury, view, window, art, design, cabinets, room, interior, real estate, real estate, real estate, real estate, real estate",
+   "user": "23555986",
+   "page": "https://pixabay.com/photos/interior-design-bedroom-furniture-7132493/",
+   "tpl": "wardrobeCorner"
+  },
+  {
+   "id": "px-5969982",
+   "cat": "builtin",
+   "img": "/inspiration/builtin-5969982.jpg",
+   "w": 5687,
+   "h": 3784,
+   "tags": "wardrobe, closet, walk in closet, interior decoration, interior design, furniture, architecture, master bedroom, decoration, stylish, elegant, bedroom, house, home, home interiors, wardrobe, wardrobe, wardrobe, wardrobe, wardrobe, closet, closet, closet, closet",
+   "user": "huynguyenlambao",
+   "page": "https://pixabay.com/photos/wardrobe-closet-walk-in-closet-5969982/",
+   "tpl": "wardrobeCorner"
+  },
+  {
+   "id": "px-8714949",
+   "cat": "builtin",
+   "img": "/inspiration/builtin-8714949.jpg",
+   "w": 5999,
+   "h": 4000,
+   "tags": "bedroom, bed, interior, house, building, design, architecture, modern, luxury, home",
+   "user": "23555986",
+   "page": "https://pixabay.com/photos/bedroom-bed-interior-house-8714949/",
+   "tpl": "wardrobeCorner"
+  },
+  {
+   "id": "px-14542",
+   "cat": "builtin",
+   "img": "/inspiration/builtin-14542.jpg",
+   "w": 1280,
+   "h": 960,
+   "tags": "doors, wood, closet, brown, cedar, color, closet, closet, closet, closet, closet",
+   "user": "PublicDomainPictures",
+   "page": "https://pixabay.com/photos/doors-wood-closet-brown-cedar-14542/",
+   "tpl": "wardrobeCorner"
+  },
+  {
+   "id": "px-4043098",
+   "cat": "builtin",
+   "img": "/inspiration/builtin-4043098.jpg",
+   "w": 3000,
+   "h": 2075,
+   "tags": "kitchen, loft, strict style, interior design, design project, apartment, interior, decor, furniture, 3d, design, interior designer, kitchen, kitchen, kitchen, kitchen, kitchen, interior design, interior design, furniture",
+   "user": "Sunriseforever",
+   "page": "https://pixabay.com/photos/kitchen-loft-strict-style-4043098/",
+   "tpl": "wardrobeCorner"
+  },
+  {
+   "id": "px-6914223",
+   "cat": "builtin",
+   "img": "/inspiration/builtin-6914223.jpg",
+   "w": 8172,
+   "h": 5448,
+   "tags": "kitchen, interior design, oven, indoors, furniture, microwave, design, fridge, cabinet, kitchen, kitchen, kitchen, kitchen, kitchen, oven, oven, oven, microwave, microwave, microwave",
+   "user": "IdaT",
+   "page": "https://pixabay.com/photos/kitchen-interior-design-oven-6914223/",
+   "tpl": "wardrobeCorner"
+  },
+  {
+   "id": "px-8403115",
+   "cat": "builtin",
+   "img": "/inspiration/builtin-8403115.jpg",
+   "w": 5999,
+   "h": 4000,
+   "tags": "bedroom, bed, interior, house, building, design, architecture, modern, luxury, home",
+   "user": "23555986",
+   "page": "https://pixabay.com/photos/bedroom-bed-interior-house-8403115/",
+   "tpl": "wardrobeCorner"
+  },
+  {
+   "id": "px-2165756",
+   "cat": "kitchen",
+   "img": "/inspiration/kitchen-2165756.jpg",
+   "w": 4596,
+   "h": 3044,
+   "tags": "kitchen, home, interior, modern, room, floor, furniture, counter, wood, living, kitchen interior, residential, table, brown home, brown kitchen, brown wood, brown room, brown table, brown interior, kitchen, kitchen, kitchen, kitchen, kitchen, home",
+   "user": "ClickerHappy",
+   "page": "https://pixabay.com/photos/kitchen-home-interior-modern-room-2165756/",
+   "tpl": "kitchenBase"
+  },
+  {
+   "id": "px-1171462",
+   "cat": "kitchen",
+   "img": "/inspiration/kitchen-1171462.jpg",
+   "w": 2125,
+   "h": 2096,
+   "tags": "architecture, interior, furniture, kitchen, graphics, house, chairs, stool, tumblr wallpaper, kitchen, kitchen, kitchen, kitchen, kitchen",
+   "user": "Giovanni_cg",
+   "page": "https://pixabay.com/photos/architecture-interior-furniture-1171462/",
+   "tpl": "kitchenBase"
+  },
+  {
+   "id": "px-2174593",
+   "cat": "kitchen",
+   "img": "/inspiration/kitchen-2174593.jpg",
+   "w": 5654,
+   "h": 3701,
+   "tags": "kitchen, counter, room, chairs, home, interior, design, modern, furniture, interior decoration, interior design, home furniture, kitchen counter, kitchen, kitchen, kitchen, kitchen, kitchen",
+   "user": "ErikaWittlieb",
+   "page": "https://pixabay.com/photos/kitchen-counter-room-chairs-home-2174593/",
+   "tpl": "kitchenBase"
+  },
+  {
+   "id": "px-1336160",
+   "cat": "kitchen",
+   "img": "/inspiration/kitchen-1336160.jpg",
+   "w": 4288,
+   "h": 2848,
+   "tags": "kitchen, dining room, dining table, furniture, home furniture, interior design, interior decoration, home, luxury kitchen, luxury home interior, home interior, tiles, contemporary, kitchen, kitchen, kitchen, kitchen, kitchen, interior design, home, home",
+   "user": "midascode",
+   "page": "https://pixabay.com/photos/kitchen-dining-room-dining-table-1336160/",
+   "tpl": "kitchenBase"
+  },
+  {
+   "id": "px-2565105",
+   "cat": "kitchen",
+   "img": "/inspiration/kitchen-2565105.jpg",
+   "w": 4896,
+   "h": 3264,
+   "tags": "kitchen, interior design, indoors, room, dining, dining table, chairs, furniture, kitchen, kitchen, kitchen, kitchen, kitchen",
+   "user": "StockSnap",
+   "page": "https://pixabay.com/photos/kitchen-interior-design-indoors-2565105/",
+   "tpl": "kitchenBase"
+  },
+  {
+   "id": "px-5835289",
+   "cat": "kitchen",
+   "img": "/inspiration/kitchen-5835289.jpg",
+   "w": 6000,
+   "h": 3376,
+   "tags": "home, kitchen, interior, kitchen island, chairs, furniture, room, interior design, luxurious, modern, house, real estate, property, residential, apartment, kitchen, kitchen, kitchen, kitchen, kitchen, real estate, real estate",
+   "user": "justinedgecreative",
+   "page": "https://pixabay.com/photos/home-kitchen-interior-5835289/",
+   "tpl": "kitchenBase"
+  },
+  {
+   "id": "px-2486092",
+   "cat": "kitchen",
+   "img": "/inspiration/kitchen-2486092.jpg",
+   "w": 2981,
+   "h": 1992,
+   "tags": "home, interiors, kitchen, kitchen counter, kitchen countertop, countertop, living room, house, home furniture, home interior, house interior, design, interior design, home, kitchen, kitchen, kitchen, kitchen, kitchen, living room, house, house, house, house, house interior, interior design",
+   "user": "user32212",
+   "page": "https://pixabay.com/photos/home-interiors-kitchen-2486092/",
+   "tpl": "kitchenBase"
+  },
+  {
+   "id": "px-1961070",
+   "cat": "cabinet",
+   "img": "/inspiration/cabinet-1961070.jpg",
+   "w": 5839,
+   "h": 3895,
+   "tags": "interior, living room, furniture, room, design, decor, luxury, luxury home interior, residential, comfortable, home, interior design, interior decoration, home furniture, interior, living room, living room, living room, living room, living room, furniture, room, room, home, home, home, home, interior design",
+   "user": "bedrck",
+   "page": "https://pixabay.com/photos/interior-living-room-furniture-room-1961070/",
+   "tpl": "bookshelf"
+  },
+  {
+   "id": "px-4667514",
+   "cat": "cabinet",
+   "img": "/inspiration/cabinet-4667514.jpg",
+   "w": 5472,
+   "h": 2415,
+   "tags": "furniture, wood, aesthetic, nature, interior, home, design, shelf, bookshelf, books, contemporary, book, antique, old, luxury, modern, decoration, plant, office, brown office",
+   "user": "ana2600",
+   "page": "https://pixabay.com/photos/furniture-wood-aesthetic-interior-4667514/",
+   "tpl": "bookshelf"
+  },
+  {
+   "id": "px-8504193",
+   "cat": "cabinet",
+   "img": "/inspiration/cabinet-8504193.jpg",
+   "w": 4096,
+   "h": 4096,
+   "tags": "interior, shelf, wall, empty, furniture, home, design, bookshelf, gallery, house, light, book, blank, architecture, wood, indoor, red, minimal, shelf, shelf, shelf, shelf, shelf, bookshelf, indoor, minimal",
+   "user": "InteriorLens",
+   "page": "https://pixabay.com/photos/interior-shelf-wall-empty-8504193/",
+   "tpl": "bookshelf"
+  },
+  {
+   "id": "px-8296089",
+   "cat": "cabinet",
+   "img": "/inspiration/cabinet-8296089.jpg",
+   "w": 7087,
+   "h": 4724,
+   "tags": "shelf, closet, cabinet frame, interior, living room, furniture",
+   "user": "Industrieletafels",
+   "page": "https://pixabay.com/photos/shelf-closet-cabinet-frame-interior-8296089/",
+   "tpl": "bookshelf"
+  },
+  {
+   "id": "px-998265",
+   "cat": "cabinet",
+   "img": "/inspiration/cabinet-998265.jpg",
+   "w": 2000,
+   "h": 1200,
+   "tags": "furniture, living room, modern, interior design, home, house, home furniture, indoors, interior decoration, modern home, house interiors, home interiors, furniture, living room, living room, living room, interior design, interior design, home, home, home, home, house, house, house, house, house",
+   "user": "newhouse",
+   "page": "https://pixabay.com/photos/furniture-living-room-modern-998265/",
+   "tpl": "bookshelf"
+  },
+  {
+   "id": "px-8368382",
+   "cat": "tv",
+   "img": "/inspiration/tv-8368382.jpg",
+   "w": 3200,
+   "h": 2450,
+   "tags": "living room, furniture, interior design, 3d render, living room, living room, living room, living room, living room, furniture, furniture, furniture, furniture, interior design, 3d render, 3d render",
+   "user": "Mollyroselee",
+   "page": "https://pixabay.com/photos/living-room-furniture-8368382/",
+   "tpl": "sideboard"
+  },
+  {
+   "id": "px-1336497",
+   "cat": "tv",
+   "img": "/inspiration/tv-1336497.jpg",
+   "w": 3840,
+   "h": 2160,
+   "tags": "room, interior, showpiece, design, chair, furniture, home, feng shui, home furniture, interior design, interior decoration, minimalist, room, room, interior, chair, chair, furniture, furniture, furniture, furniture, furniture, home, home, interior design",
+   "user": "Monoar_CGI_Artist",
+   "page": "https://pixabay.com/photos/room-interior-showpiece-design-1336497/",
+   "tpl": "sideboard"
+  },
+  {
+   "id": "px-416060",
+   "cat": "tv",
+   "img": "/inspiration/tv-416060.jpg",
+   "w": 1920,
+   "h": 1080,
+   "tags": "wall, furniture, design, apartment, room, painting, bookcases, bookshelves, indoors, interior design, decoration, interior decoration, wall, wall, furniture, room, room, room, room, room, painting, interior design, interior design",
+   "user": "keresi72",
+   "page": "https://pixabay.com/photos/wall-furniture-design-apartment-416060/",
+   "tpl": "sideboard"
+  },
+  {
+   "id": "px-6185022",
+   "cat": "tv",
+   "img": "/inspiration/tv-6185022.jpg",
+   "w": 6340,
+   "h": 4063,
+   "tags": "tv cabinet, wall, interior design, nature, cabinet, chest of drawers, shelves, plants, furniture, decoration, living room, room, interior, house",
+   "user": "we-o_rd35qlqp7yqyp0thf",
+   "page": "https://pixabay.com/photos/tv-cabinet-wall-interior-design-6185022/",
+   "tpl": "sideboard"
+  },
+  {
+   "id": "px-1872191",
+   "cat": "tv",
+   "img": "/inspiration/tv-1872191.jpg",
+   "w": 5760,
+   "h": 3240,
+   "tags": "living room, sofa, a drawer, house, curtain, window, table, living room, living room, living room, living room, living room, curtain",
+   "user": "manbob86",
+   "page": "https://pixabay.com/photos/living-room-sofa-a-drawer-house-1872191/",
+   "tpl": "sideboard"
+  },
+  {
+   "id": "px-5772286",
+   "cat": "bed",
+   "img": "/inspiration/bed-5772286.jpg",
+   "w": 4919,
+   "h": 3279,
+   "tags": "bedroom, interior design, house, room, bed, interior, beddings, furniture, bedroom furniture, bedroom interior, minimalist design, minimalist interior, minimalist, minimalism, bedroom, bedroom, bedroom, bedroom, bedroom, bed, bed",
+   "user": "StuBaileyPhoto",
+   "page": "https://pixabay.com/photos/bedroom-interior-design-house-room-5772286/",
+   "tpl": "bed6"
+  },
+  {
+   "id": "px-389254",
+   "cat": "bed",
+   "img": "/inspiration/bed-389254.jpg",
+   "w": 1920,
+   "h": 1518,
+   "tags": "bedroom, interior design, house, home, bed, furniture, bedroom furniture, room, room interior, contemporary, bedroom, bedroom, bedroom, bedroom, bedroom, interior design, house, house, home, bed, room",
+   "user": "GregoryButler",
+   "page": "https://pixabay.com/photos/bedroom-interior-design-house-home-389254/",
+   "tpl": "bed6"
+  },
+  {
+   "id": "px-5664221",
+   "cat": "bed",
+   "img": "/inspiration/bed-5664221.jpg",
+   "w": 5315,
+   "h": 3543,
+   "tags": "bedroom, interior design, bed, room, furniture, interior, indoors, bedroom interior, bedroom furniture, hotel room, house, home, bedroom, bedroom, bedroom, bedroom, bedroom, bed, bed, bed, room, hotel room, hotel room",
+   "user": "peterweideman",
+   "page": "https://pixabay.com/photos/bedroom-interior-design-bed-room-5664221/",
+   "tpl": "bed6"
+  },
+  {
+   "id": "px-1749602",
+   "cat": "bed",
+   "img": "/inspiration/bed-1749602.jpg",
+   "w": 5616,
+   "h": 3744,
+   "tags": "hotel, hotel rooms, home, decoration, relax, mood, room, bed, double bed, tourist, boudoir, hotel, hotel, hotel, hotel, hotel",
+   "user": "ManuelaJaeger",
+   "page": "https://pixabay.com/photos/hotel-hotel-rooms-home-decoration-1749602/",
+   "tpl": "bed6"
+  },
+  {
+   "id": "px-416062",
+   "cat": "bed",
+   "img": "/inspiration/bed-416062.jpg",
+   "w": 1920,
+   "h": 1080,
+   "tags": "bedroom, bed, apartment, room, interior design, decoration, sleeping, cozy, bedroom furniture, beddings, interior decoration, home furniture, interior, indoors, bedroom, bedroom, bedroom, bedroom, bedroom, bed, bed, room, room, interior design",
+   "user": "keresi72",
+   "page": "https://pixabay.com/photos/bedroom-bed-apartment-room-416062/",
+   "tpl": "bed6"
+  },
+  {
+   "id": "px-3104077",
+   "cat": "bed",
+   "img": "/inspiration/bed-3104077.jpg",
+   "w": 4200,
+   "h": 2100,
+   "tags": "reside, bedroom, architecture, modern, window, wall, concrete, luxury, house, empty, stone, contemporary, 3d, lifestyle, bed, bedroom, bedroom, bedroom, bedroom, bedroom, window, wall, wall, house, house, bed, bed, bed, bed",
+   "user": "PIRO4D",
+   "page": "https://pixabay.com/photos/reside-bedroom-architecture-modern-3104077/",
+   "tpl": "bed6"
+  },
+  {
+   "id": "px-730681",
+   "cat": "chair",
+   "img": "/inspiration/chair-730681.jpg",
+   "w": 5669,
+   "h": 3785,
+   "tags": "office, sitting room, executive, business, desk, workplace, furniture, corporate, table, office interiors, interior design, interior decoration, office furniture, office, office, office, office, office",
+   "user": "MagicDesk",
+   "page": "https://pixabay.com/photos/office-sitting-room-executive-730681/",
+   "tpl": "chair"
+  },
+  {
+   "id": "px-2568755",
+   "cat": "chair",
+   "img": "/inspiration/chair-2568755.jpg",
+   "w": 7806,
+   "h": 5304,
+   "tags": "apple, computer, browser, business, office, work, desk, table, chairs, interior, display, green, business, office, office, office, office, office, work, desk, desk, desk, desk, table, table, table, table",
+   "user": "StockSnap",
+   "page": "https://pixabay.com/photos/apple-computer-browser-business-2568755/",
+   "tpl": "chair"
+  },
+  {
+   "id": "px-1433494",
+   "cat": "chair",
+   "img": "/inspiration/chair-1433494.jpg",
+   "w": 5513,
+   "h": 3675,
+   "tags": "dinner, table, home, table setting, dining, celebration, elegant, interior, candles, dinner, dinner, dinner, dinner, dinner",
+   "user": "JillWellington",
+   "page": "https://pixabay.com/photos/dinner-table-home-table-setting-1433494/",
+   "tpl": "chair"
+  },
+  {
+   "id": "px-1834784",
+   "cat": "table",
+   "img": "/inspiration/table-1834784.jpg",
+   "w": 4096,
+   "h": 2730,
+   "tags": "brick wall, chairs, furniture, interior design, lights, restaurant, table, rustic, interior decoration, restaurant, restaurant, restaurant, restaurant, restaurant, table",
+   "user": "Pexels",
+   "page": "https://pixabay.com/photos/brick-wall-chairs-furniture-1834784/",
+   "tpl": "dining"
+  },
+  {
+   "id": "px-1840463",
+   "cat": "table",
+   "img": "/inspiration/table-1840463.jpg",
+   "w": 5000,
+   "h": 3333,
+   "tags": "furniture, table, chairs, indoor plants, office, room, indoors, interior design, interior decoration, home furniture, furniture, furniture, furniture, furniture, table, table, office, office, office, office, office, interior design",
+   "user": "Pexels",
+   "page": "https://pixabay.com/photos/furniture-table-chairs-1840463/",
+   "tpl": "dining"
+  },
+  {
+   "id": "px-2181979",
+   "cat": "table",
+   "img": "/inspiration/table-2181979.jpg",
+   "w": 2963,
+   "h": 1930,
+   "tags": "tables, chairs, furnitures, indoors, interior design, room, interior decoration, tables and chairs, interior design, interior design, interior design, interior design, interior design, room, room, room",
+   "user": "Pexels",
+   "page": "https://pixabay.com/photos/tables-chairs-furnitures-indoors-2181979/",
+   "tpl": "dining"
+  },
+  {
+   "id": "px-5517744",
+   "cat": "desk",
+   "img": "/inspiration/desk-5517744.jpg",
+   "w": 5184,
+   "h": 3456,
+   "tags": "workplace, workspace, home office, office, desk, laptop, table, work at home, wfh, work from home, room, furniture, armchair, home office, office, office, office, office, office",
+   "user": "ricardorv30",
+   "page": "https://pixabay.com/photos/workplace-workspace-home-office-5517744/",
+   "tpl": "desk"
+  },
+  {
+   "id": "px-1868496",
+   "cat": "desk",
+   "img": "/inspiration/desk-1868496.jpg",
+   "w": 5184,
+   "h": 3456,
+   "tags": "apple, computer, desk, workspace, work place, white, imac, desktop, apple devices, mockup, office, home office, lamp, monitor, screen, technology, modern, tidy, computer, computer, computer, computer, computer, office, technology",
+   "user": "Pexels",
+   "page": "https://pixabay.com/photos/apple-computer-desk-workspace-1868496/",
+   "tpl": "desk"
+  },
+  {
+   "id": "px-2181947",
+   "cat": "chair",
+   "img": "/inspiration/chair-2181947.jpg",
+   "w": 5446,
+   "h": 3631,
+   "tags": "chairs, floor, furniture, indoors, interior design, lamp, parquet, room, tables, windows, rug, interiors, home interior, home furniture, interior decoration, home, house, floor, interior design, room, room, home, home, home, house, house, house, house, house",
+   "user": "Pexels",
+   "page": "https://pixabay.com/photos/chairs-floor-furniture-indoors-2181947/",
+   "tpl": "chair"
+  },
+  {
+   "id": "px-4048225",
+   "cat": "chair",
+   "img": "/inspiration/chair-4048225.jpg",
+   "w": 6000,
+   "h": 4000,
+   "tags": "ikea, nature, table, dining, chair, lamp, plant, natural, lifestyle, life, live, living, room, restaurant, simple, white",
+   "user": "tianya1223",
+   "page": "https://pixabay.com/photos/ikea-table-dining-chair-lamp-4048225/",
+   "tpl": "chair"
+  },
+  {
+   "id": "px-2155376",
+   "cat": "chair",
+   "img": "/inspiration/chair-2155376.jpg",
+   "w": 5808,
+   "h": 3732,
+   "tags": "living room, chair, sofa, couch, home, condo, living room interior, furniture, modern, table, windows, decor, white, style, apartment, contemporary, floor, lifestyle, interior, bright, gray home, gray window, gray room, gray table, gray interior, gray couch, living room, living room, living room, living room, chair, chair, chair, sofa, sofa, sofa, couch, home, home, home, furniture, furniture, furniture, furniture, furniture, apartment, apartment, interior",
+   "user": "ErikaWittlieb",
+   "page": "https://pixabay.com/photos/living-room-chair-sofa-couch-home-2155376/",
+   "tpl": "chair"
+  },
+  {
+   "id": "px-1835923",
+   "cat": "chair",
+   "img": "/inspiration/chair-1835923.jpg",
+   "w": 5000,
+   "h": 3000,
+   "tags": "living room, interior design, furniture, lamp, couch, sofa, interior, room, indoors, house, home, apartment, living room, living room, living room, living room, interior design, furniture, interior, room, room, room, house, house, house, home, home, home, home, home, apartment",
+   "user": "Pexels",
+   "page": "https://pixabay.com/photos/living-room-interior-design-1835923/",
+   "tpl": "chair"
+  },
+  {
+   "id": "px-1622401",
+   "cat": "cabinet",
+   "img": "/inspiration/chair-1622401.jpg",
+   "w": 2398,
+   "h": 1599,
+   "tags": "home, sofa, living room, decoration, room, indoors, house, furniture, luxury home, home furniture, interiors, home interiors, interior design, interior decoration, couch, home, home, home, living room, living room, living room, living room, living room, room, house, house, house, house, furniture, interior design, interior design",
+   "user": "leemelina08",
+   "page": "https://pixabay.com/photos/home-sofa-living-room-decoration-1622401/",
+   "tpl": "bookshelf"
+  },
+  {
+   "id": "px-2565478",
+   "cat": "desk",
+   "img": "/inspiration/desk-2565478.jpg",
+   "w": 5472,
+   "h": 3648,
+   "tags": "computer, keyboard, apple, electronics, modern, technology, business, office, work, desk, table, office, office, office, office, office, desk",
+   "user": "StockSnap",
+   "page": "https://pixabay.com/photos/computer-keyboard-apple-electronics-2565478/",
+   "tpl": "desk"
+  }
+ ]
+}

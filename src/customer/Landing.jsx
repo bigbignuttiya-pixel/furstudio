@@ -9,7 +9,7 @@ import SheetLayout from '../studio/SheetLayout';
 import { newPiece, newStudioDesign, DEFAULT_MATERIALS } from '../studio/model';
 import { analyzeProject, money } from '../studio/costing';
 import { lineChatUrl } from '../lib/line';
-import { HeroBanner, Services, Templates, Portfolio } from './LandingShowcase';
+import { HeroBanner, Services, Templates, Portfolio, Inspiration } from './LandingShowcase';
 import { baht, daysLabel } from '../data';
 
 // A small sample living room shown on the landing page
@@ -188,6 +188,7 @@ export default function Landing({ settings, plans, onBuy }) {
       <Services plans={plans} />
       <Templates />
       <Portfolio />
+      <Inspiration />
 
       {/* ---------- showcase ---------- */}
       <section className="relative">

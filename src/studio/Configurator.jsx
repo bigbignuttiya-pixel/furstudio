@@ -213,7 +213,8 @@ export default function Configurator({ design, piece, analysis, selectedId, onSe
   const sizePanel = piece && (
     <div className="px-4 pb-3">
       <Stepper label={piece.kind === 'bed' ? 'กว้างที่นอน' : 'กว้าง'} unit="มม." value={Math.round(piece.W * 10)} step={10} min={200} max={6000} onChange={(v) => update((p) => ({ ...p, W: v / 10 }))} />
-      <Stepper label={piece.kind === 'bed' ? 'สูงพื้นเตียง' : 'สูง'} unit="มม." value={Math.round(piece.H * 10)} step={10} min={150} max={3000} onChange={(v) => update((p) => ({ ...p, H: v / 10 }))} />
+      {piece.kind === 'chair' && <Stepper label="สูงพนักพิง" unit="มม." value={Math.round((piece.backH || 0) * 10)} step={10} min={0} max={800} onChange={(v) => update((p) => ({ ...p, backH: v / 10 }))} />}
+      <Stepper label={piece.kind === 'bed' ? 'สูงพื้นเตียง' : piece.kind === 'chair' ? 'สูงที่นั่ง' : 'สูง'} unit="มม." value={Math.round(piece.H * 10)} step={10} min={150} max={3000} onChange={(v) => update((p) => ({ ...p, H: v / 10 }))} />
       <Stepper label={piece.kind === 'bed' ? 'ยาวที่นอน' : 'ลึก'} unit="มม." value={Math.round(piece.D * 10)} step={10} min={150} max={piece.kind === 'bed' ? 2300 : 1200} onChange={(v) => update((p) => ({ ...p, D: v / 10 }))} />
     </div>
   );
