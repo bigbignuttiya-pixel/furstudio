@@ -32,6 +32,9 @@ const pageFromHash = () => {
   return PAGES.find((p) => window.location.hash === `#${p}`) || 'home';
 };
 
+// Hours until a Bangkok-time "YYYY-MM-DD HH:MM" expiry
+const hoursLeft = (expiresAt) => (expiresAt ? (new Date(`${expiresAt.replace(' ', 'T')}:00+07:00`).getTime() - Date.now()) / 36e5 : 0);
+
 const ADMIN_TABS = [
   { id: 'dashboard', label: 'ภาพรวม', icon: LayoutDashboard },
   { id: 'payments', label: 'การชำระเงิน', icon: Receipt },
@@ -272,7 +275,6 @@ export default function App() {
             </span>
           </a>
           {navLink('studio', 'ออกแบบเฟอร์นิเจอร์', Hammer, 'ออกแบบ')}
-          {navLink('design', 'จัดห้อง', PencilRuler, 'จัดห้อง')}
           {navLink('account', session ? (active ? `ใช้ได้ถึง ${session.account.expiresAt.slice(5, 10).split('-').reverse().join('/')}` : 'บัญชีของฉัน') : 'เข้าใช้งาน', UserRound, session ? 'บัญชี' : 'เข้าใช้')}
           {!active && (
             <button onClick={() => openBuy()} className="whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold text-stone-950 bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 hover:shadow-[0_0_30px_-6px_rgba(251,146,60,.9)] transition">
@@ -281,6 +283,12 @@ export default function App() {
           )}
         </div>
       </header>
+      {session && active && hoursLeft(session.account.expiresAt) < 24 && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 text-sm px-4 py-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <span>สิทธิ์ใช้งานเหลือไม่ถึง 1 วัน (หมดอายุ {session.account.expiresAt} น.) — ซื้อเพิ่มวันได้เลย แบบเดิมอยู่ครบ</span>
+          <button onClick={() => openBuy()} className="rounded-full bg-amber-600 text-white px-3 py-1 text-xs font-medium">ซื้อเพิ่มวัน</button>
+        </div>
+      )}
 
       {page === 'design' || page === 'studio' ? (
         !loaded ? (

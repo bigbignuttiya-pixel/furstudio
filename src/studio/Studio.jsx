@@ -27,8 +27,8 @@ const TABS = [
   { id: 'design', label: 'ออกแบบ 2D', icon: PencilRuler },
   { id: 'cut', label: 'ใบตัดไม้', icon: Scissors },
   { id: 'cost', label: 'ต้นทุน / ใบเสนอราคา', icon: Calculator },
-  { id: 'photo', label: 'วัดจากรูป', icon: Camera },
 ];
+const PHOTO_TAB = { id: 'photo', label: 'วัดจากรูป', icon: Camera };
 const ELEMENTS = [
   ['shelf', 'ชั้นวาง', Layers],
   ['drawer', 'ลิ้นชัก', Archive],
@@ -478,12 +478,17 @@ export default function Studio({ settings, session, onNeedAccess, notify }) {
       </div>
       {/* tabs */}
       <nav className="bg-white border-b border-stone-200 px-2 flex gap-1 overflow-x-auto">
-        {TABS.map(({ id, label, icon: Icon }) => (
+        {(tab === 'photo' ? [...TABS, PHOTO_TAB] : TABS).map(({ id, label, icon: Icon }) => (
           <button key={id} onClick={() => setTab(id)} className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 text-sm border-b-2 ${tab === id ? 'border-amber-600 text-stone-900 font-medium' : 'border-transparent text-stone-500 hover:text-stone-800'}`}>
             <Icon className="w-4 h-4" /> {label}
             {id === 'cost' && <span className="text-xs text-stone-400">ทุน ฿{Math.round(analysis.cost).toLocaleString('th-TH')}</span>}
           </button>
         ))}
+        {tab !== 'photo' && (
+          <button onClick={() => setTab('photo')} className="ml-auto shrink-0 inline-flex items-center gap-1.5 px-3 py-2.5 text-xs text-stone-400 hover:text-stone-700">
+            <Camera className="w-4 h-4" /> วัดขนาดจากรูป
+          </button>
+        )}
       </nav>
 
       {tab === '3d' ? (

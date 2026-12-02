@@ -37,6 +37,7 @@ const STYLE = `
   @media print { .bar { display: none; } }
 `;
 
+let SAMPLE = false;
 function openDoc(title, body) {
   const w = window.open('', '_blank');
   if (!w) return false;
@@ -44,8 +45,9 @@ function openDoc(title, body) {
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
     <style>${STYLE}</style></head><body>
     <div class="bar"><button onclick="print()">พิมพ์ / บันทึก PDF</button></div>
+    ${SAMPLE ? '<div style="background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:10px 14px;margin-bottom:14px">ตัวอย่างเอกสารจาก FORMA STUDIO — ข้อมูลสมมติ · เมื่อใช้งานจริงจะเป็นแบบและราคาของคุณ</div>' : ''}
     ${body}
-    <script>document.fonts.ready.then(()=>setTimeout(()=>print(),400))</script></body></html>`);
+    ${SAMPLE ? '' : '<script>document.fonts.ready.then(()=>setTimeout(()=>print(),400))</script>'}</body></html>`);
   w.document.close();
   return true;
 }
@@ -175,4 +177,16 @@ export function downloadBlob(blob, filename) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+// Free preview of the documents on the landing page (sample data, no print dialog)
+export function openSample(kind, { design, analysis, settings }) {
+  SAMPLE = true;
+  try {
+    return kind === 'cut'
+      ? printCutSheet({ design, analysis, settings, name: 'ตัวอย่าง: ตู้เสื้อผ้า + ตู้ครัว' })
+      : printQuotation({ design, analysis, settings, info: { number: 'QT-SAMPLE', customer: 'คุณลูกค้า ตัวอย่าง', phone: '08x-xxx-xxxx', project: 'ตู้เสื้อผ้าและตู้ครัว', site: 'กรุงเทพฯ', validDays: 15, depositPct: 50, notes: 'ราคานี้รวมค่าวัสดุ อุปกรณ์ และค่าแรงประกอบ' } });
+  } finally {
+    SAMPLE = false;
+  }
 }

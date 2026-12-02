@@ -1,8 +1,9 @@
 // Landing page: full-width hero banner, products & services cards, portfolio gallery.
 // Images in /public/showcase are rendered from the pieces in ./showcase.js by the studio's 3D engine.
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, Phone, MessageCircle, ChevronLeft, ChevronRight, X, PencilRuler, Ruler, Maximize2, Box, Scissors, Calculator, Camera, LayoutGrid, Check, Layers } from 'lucide-react';
+import { ArrowRight, Phone, MessageCircle, ChevronLeft, ChevronRight, X, PencilRuler, Ruler, Maximize2, Box, Scissors, Calculator, Camera, LayoutGrid, Check, Layers, FileText } from 'lucide-react';
 import SheetLayout from '../studio/SheetLayout';
+import { openSample } from '../studio/printDocs';
 import INSPIRATION from './inspiration.json';
 
 import { PlanContent } from '../designer/shapes';
@@ -121,14 +122,14 @@ const SERVICES = [
     media: () => <img src={img('hero-closet')} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-700" />,
   },
   {
-    icon: Scissors, name: 'คำนวณแผ่นไม้ + ใบตัดไม้', detail: ['จัดเรียงชิ้นงานบนแผ่น 120 × 240 ซม.', 'บอกจำนวนแผ่น % การใช้ไม้', 'ใบตัดไม้ PDF / CSV ส่งช่าง'],
+    icon: Scissors, name: 'คำนวณแผ่นไม้ + ใบตัดไม้', samples: true, detail: ['จัดเรียงชิ้นงานบนแผ่น 120 × 240 ซม.', 'บอกจำนวนแผ่น % การใช้ไม้', 'ใบตัดไม้ PDF / CSV ส่งช่าง'],
     media: () => (
       <div className="absolute inset-0 bg-stone-100 p-4 flex gap-2 justify-center">
         {DEMO.analysis.mats[0].layout.sheets.slice(0, 3).map((sh, k) => <SheetLayout key={k} sheet={sh} W={120} H={240} className="h-full w-auto" />)}
       </div>
     ),
   },
-  { icon: Calculator, name: 'คำนวณต้นทุน + ใบเสนอราคา', detail: ['ต้นทุนวัสดุ ปิดขอบ อุปกรณ์ ค่าแรง', 'ตั้งกำไร ส่วนลด VAT เอง', 'ใบเสนอราคา PDF สำหรับงานของคุณ'], media: QuoteMock },
+  { icon: Calculator, name: 'คำนวณต้นทุน + ใบเสนอราคา', detail: ['ต้นทุนวัสดุ ปิดขอบ อุปกรณ์ ค่าแรง', 'ตั้งกำไร ส่วนลด VAT เอง', 'ใบเสนอราคา PDF สำหรับงานของคุณ'], media: QuoteMock, samples: true },
   {
     icon: Camera, name: 'วัดขนาดจากรูปถ่าย', detail: ['ตั้งสเกลจากระยะอ้างอิง', 'ลากกรอบวัดกว้าง × สูง', 'ได้พื้นที่วัสดุและต้นทุน'],
     media: () => (
@@ -187,6 +188,15 @@ export function Services({ plans }) {
               <ul className="mt-3 space-y-1.5 text-sm text-stone-400 flex-1">
                 {sv.detail.map((d) => <li key={d} className="flex gap-2"><Check className="w-4 h-4 text-orange-300 shrink-0 mt-0.5" /> {d}</li>)}
               </ul>
+              {sv.samples && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {[['quote', 'ดูตัวอย่างใบเสนอราคา'], ['cut', 'ดูตัวอย่างใบตัดไม้']].map(([k, label]) => (
+                    <button key={k} onClick={() => openSample(k, { design: DEMO.design, analysis: DEMO.analysis, settings: { shopName: 'FORMA STUDIO' } })} className="inline-flex items-center gap-1.5 rounded-lg border border-orange-300/40 px-3 py-1.5 text-xs text-orange-200 hover:bg-orange-400/10">
+                      <FileText className="w-3.5 h-3.5" /> {label}
+                    </button>
+                  ))}
+                </div>
+              )}
               <div className="mt-5 flex items-end justify-between gap-2">
                 <div>
                   <p className="text-[11px] text-stone-500">ค่าบริการ (รวมทุกบริการ)</p>
