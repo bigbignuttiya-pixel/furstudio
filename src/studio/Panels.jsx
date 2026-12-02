@@ -56,7 +56,7 @@ function Thumb({ piece, materials }) {
   );
 }
 
-export function PiecesPanel({ design, selectedId, onSelect, onAdd, onMove }) {
+export function PiecesPanel({ design, selectedId, onSelect, onAdd, onMove, onQuick }) {
   const materials = design.pricing.materials;
   const groups = [...new Set(TEMPLATES.map((t) => t.group))];
   return (
@@ -93,6 +93,9 @@ export function PiecesPanel({ design, selectedId, onSelect, onAdd, onMove }) {
       </div>
       <div>
         <p className="text-xs font-medium text-stone-500 mb-2">เพิ่มเฟอร์นิเจอร์</p>
+        <button onClick={onQuick} className="w-full mb-3 rounded-xl border-2 border-dashed border-orange-300 bg-orange-50 px-3 py-2.5 text-sm font-semibold text-orange-700 hover:bg-orange-100">
+          ✎ สร้างตู้จากขนาด (พิมพ์ตัวเลข)
+        </button>
         {groups.map((g) => (
           <div key={g} className="mb-3">
             <p className="text-[11px] text-stone-400 mb-1">{g}</p>
@@ -116,7 +119,7 @@ export function PropsPanel({ piece, design, selection, onSelect, update, actions
   const materials = design.pricing.materials;
   if (!piece) return <p className="text-sm text-stone-500">เลือกชิ้นงานจากรายการ หรือเพิ่มเฟอร์นิเจอร์ใหม่</p>;
   const isBox = piece.kind === 'box';
-  const Hi = isBox ? innerHeight(piece, materials) : 0;
+  const Hi = isBox ? innerHeight(piece, materials, selection.col ?? 0) : 0;
   const t = matById(materials, piece.carcass).t;
   const col = isBox && selection.col != null ? piece.columns[selection.col] : null;
   const ci = selection.col;

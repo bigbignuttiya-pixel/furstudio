@@ -10,18 +10,19 @@ const r1 = (n) => Math.round(n * 10) / 10;
 
 const STEPS = [
   'อัปโหลดภาพหน้างาน / ภาพจากลูกค้า',
-  'ใส่ระยะอ้างอิงที่รู้ขนาดจริง เช่น 100 ซม.',
-  'แตะสองจุดบนภาพที่ห่างกันเท่าระยะอ้างอิง',
-  'ลากกรอบครอบส่วนประกอบแต่ละชิ้น',
-  'ระบบคำนวณกว้าง × สูง พื้นที่วัสดุ และต้นทุนให้',
+  'ลากกรอบครอบตู้ทั้งใบ (หรือส่วนที่รู้ขนาด)',
+  'ใส่ความกว้างจริงของกรอบนั้น เช่น 140 แล้วกด "ใช้เป็นสเกล"',
+  'ลากกรอบครอบส่วนอื่น ๆ ระบบบอกกว้าง × สูง พื้นที่ และต้นทุน',
+  'กด "สร้างเป็นตู้" เพื่อนำขนาดไปออกแบบต่อ',
 ];
 
-export default function PhotoMeasure({ photo, onChange, onBegin, pricing, onCreatePiece, notify }) {
+export default function PhotoMeasure({ photo, onChange, onBegin, pricing, onCreatePiece, notify, onQuick }) {
   const svgRef = useRef(null);
   const fileRef = useRef(null);
-  const [mode, setMode] = useState(photo?.ref?.b ? 'box' : 'ref');
+  const [mode, setMode] = useState('box');
   const [temp, setTemp] = useState(null);
   const [selId, setSelId] = useState(null);
+  const [realW, setRealW] = useState({});
   const drag = useRef(null);
 
   const materials = pricing.materials;
@@ -127,7 +128,7 @@ export default function PhotoMeasure({ photo, onChange, onBegin, pricing, onCrea
   const font = photo ? Math.max(12, photo.iw / 45) : 14;
 
   const tool = (id, Icon, label) => (
-    <button onClick={() => setMode(id)} disabled={!photo?.src || (id !== 'ref' && !scale)} className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm border disabled:opacity-40 ${mode === id ? 'bg-stone-900 text-white border-stone-900' : 'bg-white border-stone-300 hover:bg-stone-100'}`}>
+    <button onClick={() => setMode(id)} disabled={!photo?.src} className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm border disabled:opacity-40 ${mode === id ? 'bg-stone-900 text-white border-stone-900' : 'bg-white border-stone-300 hover:bg-stone-100'}`}>
       <Icon className="w-4 h-4" /> {label}
     </button>
   );
@@ -201,13 +202,18 @@ export default function PhotoMeasure({ photo, onChange, onBegin, pricing, onCrea
           )}
           {photo?.src && (
             <div className="absolute top-3 left-3 bg-white/95 rounded-xl px-3 py-1.5 text-xs border border-stone-200 shadow-sm">
-              {mode === 'ref' ? (!ref.a || ref.b ? 'แตะจุดแรกของระยะอ้างอิง' : 'แตะจุดที่สอง') : mode === 'box' ? 'ลากกรอบครอบชิ้นงาน' : 'ลากกรอบเพื่อย้าย · ลากมุมขวาล่างเพื่อปรับขนาด'}
+              {mode === 'ref' ? (!ref.a || ref.b ? 'แตะจุดแรกของระยะอ้างอิง' : 'แตะจุดที่สอง') : mode === 'box' ? (scale ? 'ลากกรอบครอบชิ้นงาน' : 'ลากกรอบครอบตู้ทั้งใบ แล้วใส่ความกว้างจริงทางขวา') : 'ลากกรอบเพื่อย้าย · ลากมุมขวาล่างเพื่อปรับขนาด'}
             </div>
           )}
         </div>
       </div>
 
       <aside className="lg:w-96 shrink-0 bg-white border-t lg:border-t-0 lg:border-l border-stone-200 overflow-y-auto p-4 space-y-4">
+        {onQuick && (
+          <button onClick={onQuick} className="w-full rounded-2xl bg-orange-600 text-white p-3 text-sm font-semibold text-left">
+            ✎ รูปมีตัวเลขขนาดเขียนไว้แล้ว? กดที่นี่ — พิมพ์ตัวเลขสร้างตู้ได้เลย ไม่ต้องวัดบนรูป
+          </button>
+        )}
         <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-sm">
           <p className="font-medium flex items-center gap-1.5"><Info className="w-4 h-4" /> วิธีวัดจากภาพ</p>
           <ol className="list-decimal pl-5 mt-1 space-y-0.5 text-stone-700">
@@ -229,9 +235,28 @@ export default function PhotoMeasure({ photo, onChange, onBegin, pricing, onCrea
                       <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
-                  <p className="text-sm">
-                    <b>{m.w} × {m.h} ซม.</b> · {m.area.toFixed(2)} ตร.ม.
-                  </p>
+                  {scale ? (
+                    <p className="text-sm">
+                      <b>{m.w} × {m.h} ซม.</b> · {m.area.toFixed(2)} ตร.ม.
+                    </p>
+                  ) : (
+                    <p className="text-xs text-amber-700">ยังไม่มีสเกล — ใส่ความกว้างจริงของกรอบนี้ด้านล่าง</p>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <input className={`${inputCls} py-1.5`} inputMode="decimal" placeholder="กว้างจริงของกรอบนี้ (ซม.) เช่น 140" value={realW[b.id] ?? ''} onChange={(e) => setRealW((x) => ({ ...x, [b.id]: e.target.value }))} />
+                    <button
+                      onClick={() => {
+                        const cm = Number(realW[b.id]);
+                        if (!(cm > 0)) return;
+                        onBegin();
+                        set({ ref: { cm, a: { x: b.x, y: b.y + b.h }, b: { x: b.x + b.w, y: b.y + b.h } } });
+                        notify(`ตั้งสเกลแล้ว: กรอบนี้กว้าง ${cm} ซม.`);
+                      }}
+                      className="shrink-0 rounded-lg bg-stone-900 text-white px-3 py-2 text-xs"
+                    >
+                      ใช้เป็นสเกล
+                    </button>
+                  </div>
                   <select className={`${inputCls} py-1.5`} value={b.mat} onChange={(e) => set({ boxes: boxes.map((x) => (x.id === b.id ? { ...x, mat: e.target.value } : x)) })}>
                     {materials.map((mm) => <option key={mm.id} value={mm.id}>{mm.name} ({money(mm.price)} ฿/แผ่น)</option>)}
                   </select>

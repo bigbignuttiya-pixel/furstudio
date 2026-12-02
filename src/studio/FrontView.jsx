@@ -25,7 +25,12 @@ export function FrontDrawing({ piece, materials, showDoors = true, dims = true, 
         const isDoor = isFront && x.anim && x.anim.type !== 'drawer';
         return (
           <g key={x.key}>
-            <rect x={box.x} y={Y(box.y + box.sy)} width={box.sx} height={box.sy} fill={x.color} fillOpacity={isDoor ? 0.92 : 1} {...stroke} strokeOpacity={x.name === 'แผ่นหลัง' ? 0.3 : 0.8} />
+            {x.poly ? (
+              <polygon points={x.poly.map(([px, py]) => `${px},${Y(py)}`).join(' ')} fill={x.color} {...stroke} strokeOpacity={x.name === 'แผ่นหลัง' ? 0.3 : 0.8} />
+            ) : (
+              <rect x={box.x} y={Y(box.y + box.sy)} width={box.sx} height={box.sy} fill={x.color} fillOpacity={isDoor ? 0.92 : 1} {...stroke} strokeOpacity={x.name === 'แผ่นหลัง' ? 0.3 : 0.8}
+                transform={x.rotZ ? `rotate(${(-x.rotZ * 180) / Math.PI} ${box.x + box.sx / 2} ${Y(box.y + box.sy / 2)})` : undefined} />
+            )}
             {isDoor && x.anim.hinge === 'left' && <path d={`M${box.x + box.sx},${Y(box.y + box.sy)} L${box.x},${Y(box.y + box.sy / 2)} L${box.x + box.sx},${Y(box.y)}`} fill="none" {...stroke} strokeOpacity={0.35} strokeDasharray="3 3" />}
             {isDoor && x.anim.hinge === 'right' && <path d={`M${box.x},${Y(box.y + box.sy)} L${box.x + box.sx},${Y(box.y + box.sy / 2)} L${box.x},${Y(box.y)}`} fill="none" {...stroke} strokeOpacity={0.35} strokeDasharray="3 3" />}
             {isDoor && x.anim.hinge === 'top' && <path d={`M${box.x},${Y(box.y)} L${box.x + box.sx / 2},${Y(box.y + box.sy)} L${box.x + box.sx},${Y(box.y)}`} fill="none" {...stroke} strokeOpacity={0.35} strokeDasharray="3 3" />}
@@ -120,7 +125,7 @@ export default function FrontView({ piece, materials, showDoors, selection, onSe
         return p.x >= x - t && p.x <= x + c.w + t;
       });
       if (ci < 0) return null;
-      return { col: ci, y: r1(Math.max(0, Math.min(Hi, p.y - y0))) };
+      return { col: ci, y: r1(Math.max(0, Math.min(innerHeight(piece, materials, ci), p.y - y0))) };
     };
   }
 
@@ -177,6 +182,7 @@ export default function FrontView({ piece, materials, showDoors, selection, onSe
         <g>
           {piece.columns.map((c, ci) => {
             const x = columnX(piece, materials, ci);
+            const Hi = innerHeight(piece, materials, ci);
             const bad = overlaps(piece, materials, c);
             const colSel = selection.col === ci;
             const sorted = [...c.items].sort((a, b) => a.y - b.y);

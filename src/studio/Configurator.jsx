@@ -95,7 +95,7 @@ function FinishSwatches({ value, onChange, front, allowNone }) {
   );
 }
 
-export default function Configurator({ design, piece, analysis, selectedId, onSelect, onAdd, update, undo, redo, canUndo, canRedo, onQuote, onSnapshot, onSaveImage, viewerRef, locked }) {
+export default function Configurator({ design, piece, analysis, selectedId, onSelect, onAdd, update, undo, redo, canUndo, canRedo, onQuote, onSnapshot, onSaveImage, viewerRef, locked, onQuick }) {
   const materials = design.pricing.materials;
   const [col, setCol] = useState(0);
   const [allOpen, setAllOpen] = useState(false);
@@ -283,6 +283,9 @@ export default function Configurator({ design, piece, analysis, selectedId, onSe
   );
   const addMenu = addOpen && (
     <div className={`${card} absolute z-20 top-16 left-4 p-2 w-64 max-h-80 overflow-y-auto`}>
+      <button onClick={() => (onQuick(), setAddOpen(false))} className="w-full text-left px-3 py-2.5 mb-1 rounded-lg text-sm font-semibold text-orange-700 bg-orange-50 hover:bg-orange-100">
+        ✎ สร้างตู้จากขนาด (พิมพ์ตัวเลข)
+      </button>
       {TEMPLATES.map((tp) => (
         <button key={tp.id} onClick={() => (onAdd(tp.id), setAddOpen(false))} className="w-full text-left px-3 py-2 rounded-lg text-sm hover:bg-orange-50">
           <span className="text-[10px] text-stone-400 mr-2">{tp.group}</span>
